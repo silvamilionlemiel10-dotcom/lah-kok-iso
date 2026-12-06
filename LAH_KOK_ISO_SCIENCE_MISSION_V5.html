@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081629">
+<title>LAH KOK ISO? — Sains Itu Menarik</title>
+<style>
+:root{
+  --navy:#081629;--navy2:#0d2038;--panel:#112943;--cyan:#54d8e8;--blue:#3188ff;
+  --ink:#14263b;--muted:#617287;--paper:#f4f8fc;--white:#fff;--line:#dce6ef;
+  --yellow:#ffd166;--orange:#ff985c;--green:#1b9b79;--red:#d94e62;
+  --shadow:0 18px 48px rgba(8,22,41,.12);--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(8,22,41,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav-wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;color:white;font-weight:900;letter-spacing:.04em}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#061629;font-size:19px;box-shadow:0 6px 22px #54d8e855}
+.brand small{display:block;color:#9eb5ca;font-size:9px;letter-spacing:.17em;font-weight:700;margin-top:-3px}
+.nav-links{display:flex;align-items:center;gap:5px}
+.nav-links a{color:#c4d2e1;padding:10px 13px;border-radius:12px;font-size:13px;font-weight:700;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:white;background:#ffffff18}
+.nav-links .nav-yt{background:var(--cyan);color:#07182a;margin-left:8px}
+.menu-btn{display:none;border:1px solid #ffffff30;background:#ffffff10;color:white;border-radius:12px;padding:9px 12px}
+.hero{background:radial-gradient(circle at 80% 25%,#1b5980 0,transparent 30%),radial-gradient(circle at 15% 90%,#153c60 0,transparent 32%),linear-gradient(120deg,#071426,#0b2139 65%,#102b48);color:white;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-grid{min-height:610px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;padding:72px 0 80px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px var(--yellow)}
+.hero h1{font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.065em;margin:22px 0 16px;font-weight:950}
+.hero h1 span{color:var(--cyan)}
+.hero-lead{font-size:clamp(17px,2vw,20px);color:#d3e1ed;max-width:600px;margin:0 0 12px}
+.hero-desc{color:#9fb4c8;max-width:570px;font-size:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:13px;border:1px solid transparent;font-weight:850;font-size:13px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--cyan);color:#061629;box-shadow:0 10px 28px #54d8e833}
+.btn-outline{border-color:#ffffff45;color:white;background:#ffffff0b}
+.btn-dark{background:var(--navy);color:white}
+.btn-light{background:#e9f6fa;color:#0b3548}
+.hero-art{position:relative;min-height:420px;display:grid;place-items:center}
+.orbit{position:absolute;width:min(390px,80vw);aspect-ratio:1;border:1px solid #7deafa55;border-radius:50%;animation:spin 32s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--yellow);box-shadow:0 0 25px var(--yellow)}
+.orbit:before{top:12%;left:18%}.orbit:after{right:7%;bottom:25%;background:var(--cyan);box-shadow:0 0 25px var(--cyan)}
+.orbit.two{width:min(300px,64vw);border-color:#ffffff25;animation-direction:reverse;animation-duration:24s}
+.atom{width:190px;height:190px;position:relative;display:grid;place-items:center}
+.atom-core{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,var(--cyan) 25%,#1682b8 70%);box-shadow:0 0 65px #54d8e899;z-index:2}
+.atom-ring{position:absolute;width:220px;height:78px;border:2px solid #74e8f0aa;border-radius:50%;transform:rotate(35deg)}
+.atom-ring.r2{transform:rotate(-35deg);border-color:#8caeff99}
+.atom-ring.r3{transform:rotate(90deg);width:210px;border-color:#ffffff55}
+.float-card{position:absolute;background:#102b45dd;border:1px solid #9bddea55;border-radius:15px;padding:12px 15px;backdrop-filter:blur(12px);box-shadow:0 15px 35px #0003}
+.float-card b{display:block;color:white;font-size:13px}.float-card small{color:#a9c1d4;font-size:10px}
+.fc1{top:12%;left:0}.fc2{right:0;top:25%}.fc3{bottom:10%;left:10%}
+.section{padding:88px 0}
+.section.white{background:white}
+.section.dark{background:var(--navy);color:white}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#168da8;font-weight:900}
+.section.dark .kicker{color:var(--cyan)}
+h2{font-size:clamp(30px,4vw,45px);line-height:1.1;letter-spacing:-.04em;margin:9px 0 12px}
+.section-intro{color:var(--muted);max-width:650px;margin:0}
+.section.dark .section-intro{color:#a9bbcc}
+.text-link{color:#087f9c;font-size:13px;font-weight:900}
+.about-strip{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+.about-visual{min-height:300px;border-radius:var(--radius);background:radial-gradient(circle at 60% 40%,#54d8e866,transparent 28%),linear-gradient(135deg,#0a1b30,#16456a);position:relative;overflow:hidden;display:grid;place-items:center;color:white}
+.about-visual svg{width:75%;max-width:360px;opacity:.9}
+.about-visual:after{content:"SCIENCE • DISCOVERY • CURIOSITY";position:absolute;bottom:22px;left:24px;color:#a8dce8;font-size:10px;letter-spacing:.18em;font-weight:900}
+.about-copy p{color:var(--muted)}
+.stat-row{display:flex;gap:25px;flex-wrap:wrap;margin-top:24px}
+.stat strong{display:block;font-size:25px;color:#0b8da7}.stat span{font-size:11px;color:var(--muted);font-weight:750}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:28px}
+.category{padding:22px;border:1px solid var(--line);border-radius:18px;background:white;transition:.2s}
+.category:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#9bdce5}
+.category-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#e5f8fb;font-size:22px;margin-bottom:15px}
+.category h3{font-size:15px;margin:0 0 6px}.category p{font-size:12px;color:var(--muted);margin:0}
+.playlist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
+.playlist-card{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #09213b08}
+.playlist-cover{height:185px;position:relative;overflow:hidden;display:flex;align-items:end;padding:22px;color:white}
+.cover-fire{background:linear-gradient(0deg,#071629dd,transparent 80%),radial-gradient(ellipse at 70% 20%,#ffb05a,transparent 25%),linear-gradient(125deg,#193d3c,#6c4a35 55%,#172e3a)}
+.cover-wild{background:linear-gradient(0deg,#071629dd,transparent 80%),radial-gradient(circle at 75% 30%,#9bdc87,transparent 23%),linear-gradient(130deg,#123b38,#466b49 55%,#172b2d)}
+.cover-symbol{position:absolute;right:22px;top:12px;font-size:94px;opacity:.2;filter:grayscale(1)}
+.playlist-cover small{font-size:10px;letter-spacing:.14em;font-weight:900;color:#c5e9ef}
+.playlist-cover h3{font-size:23px;line-height:1.1;margin:7px 0 0;max-width:340px}
+.playlist-body{padding:21px}
+.playlist-body p{font-size:13px;color:var(--muted);margin:0 0 16px}
+.topic-list{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.tag{background:#eef5f9;color:#456078;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-foot span{font-size:11px;color:#718195;font-weight:800}
+.video-feature{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.video-frame{aspect-ratio:16/9;background:#061426;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-info .pill{display:inline-block;background:#e0f7fa;color:#087b92;padding:6px 10px;border-radius:99px;font-size:10px;font-weight:900}
+.video-info h3{font-size:25px;line-height:1.2;margin:14px 0 10px}
+.video-info p{color:var(--muted);font-size:14px}
+.coming-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.coming{border:1px dashed #aac0d1;border-radius:15px;padding:15px;background:#ffffff80}
+.coming b{display:block;font-size:12px}.coming span{font-size:10px;color:#7b8b9b}
+.quiz-band{background:linear-gradient(120deg,#0a1b30,#12466a);border-radius:25px;padding:34px;color:white;display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden;position:relative}
+.quiz-band:after{content:"?";font-size:220px;line-height:1;position:absolute;right:18%;top:-65px;color:#ffffff0c;font-weight:1000}
+.quiz-band>*{position:relative;z-index:1}
+.quiz-band p{color:#b6cad9;max-width:570px;margin-bottom:0}
+.quiz-band .btn{flex-shrink:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{padding:22px;border:1px solid #ffffff1a;background:#ffffff08;border-radius:17px}
+.feature .num{color:var(--cyan);font-weight:950;font-size:12px;letter-spacing:.1em}
+.feature h3{font-size:15px;margin:8px 0}.feature p{font-size:12px;color:#a9bbcc;margin:0}
+.page{display:none;min-height:70vh}.page.active{display:block;animation:fade .35s ease}
+.page-hero{background:linear-gradient(120deg,#081629,#123958);color:white;padding:62px 0 54px}
+.page-hero p{color:#b4c7d7;max-width:650px}
+.material-layout{display:grid;grid-template-columns:260px 1fr;gap:25px;align-items:start}
+.material-sidebar{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;position:sticky;top:96px}
+.material-sidebar h3{font-size:13px;margin:0 0 12px}
+.filter-btn{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:10px;color:#506276;font-size:12px;font-weight:800}
+.filter-btn.active,.filter-btn:hover{background:#e6f8fb;color:#087f96}
+.material-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.material-card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+.material-card .mini-icon{font-size:25px;margin-bottom:12px}
+.material-card .tag{margin-bottom:9px}
+.material-card h3{font-size:17px;line-height:1.25;margin:0 0 8px}
+.material-card p{font-size:12px;color:var(--muted);margin:0 0 17px}
+.material-card button{margin-top:auto}
+.detail-box{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);margin-top:24px}
+.detail-box h3{font-size:22px;margin-top:0}
+.detail-box h4{margin:23px 0 6px}
+.detail-box p,.detail-box li{color:#52657a;font-size:14px}
+.fact{border-left:4px solid var(--yellow);background:#fff8e7;padding:14px 17px;border-radius:0 12px 12px 0;margin:20px 0;font-size:13px}
+.note{font-size:11px;color:#7b8da0}
+.video-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.teaser-panel{background:linear-gradient(135deg,#fff,#f4fbfd);border:1px solid #cfe8ee;border-radius:20px;padding:clamp(20px,4vw,32px);margin-top:24px}
+.teaser-question{font-size:clamp(20px,3vw,27px);line-height:1.3;font-weight:900;color:#12334d;margin:10px 0 13px}
+.teaser-clues{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 22px}
+.teaser-clues span{background:#e7f6f8;color:#17677b;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:850}
+.teaser-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.playlist-choice{cursor:pointer;text-align:left;width:100%;border:0;padding:0;background:transparent;color:inherit}
+.playlist-choice:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:22px}
+.playlist-choice .playlist-card{height:100%;transition:transform .2s,box-shadow .2s}
+.playlist-choice:hover .playlist-card{transform:translateY(-4px);box-shadow:var(--shadow)}
+.playlist-detail-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}
+.playlist-detail-head h2{margin:5px 0}
+.playlist-video-list{display:grid;gap:14px}
+.playlist-video-row{display:grid;grid-template-columns:180px 1fr;gap:17px;align-items:center;background:white;border:1px solid var(--line);border-radius:17px;padding:13px}
+.playlist-video-thumb{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#0b2037,#1b6c83);display:grid;place-items:center;color:#b8f7fb;font-size:32px}
+.playlist-video-row h3{font-size:16px;margin:0 0 5px}
+.playlist-video-row p{font-size:12px;color:var(--muted);margin:0 0 9px}
+.playlist-empty{background:#f6f9fc;border:1px dashed #b8cad8;border-radius:13px;padding:14px;color:#728398;font-size:12px}
+@media(max-width:620px){.playlist-video-row{grid-template-columns:1fr}.playlist-video-thumb{max-height:170px}}
+
+.video-tile{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-tile .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#0a1b30,#1b6683);display:grid;place-items:center;color:#b9f6fb;font-size:42px}
+.video-tile .tile-body{padding:18px}.video-tile h3{font-size:16px;margin:0 0 6px}.video-tile p{font-size:12px;color:var(--muted)}
+.quiz-shell{max-width:760px;margin:auto;background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow)}
+
+/* SCIENCE MISSION mini-game UI */
+.mission-shell{max-width:900px;background:#07182b;color:#edf8ff;border:1px solid #173a56;border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 24px 70px #06172b24;overflow:hidden;position:relative}
+.mission-shell:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 4%,#0b799055,transparent 32%),radial-gradient(circle at 4% 100%,#164a7655,transparent 34%);pointer-events:none}
+.mission-shell>*{position:relative;z-index:1}
+.mission-shell [hidden]{display:none!important}
+.mission-hero{text-align:center;padding:clamp(14px,4vw,36px) 8px}
+.mission-emblem{width:92px;height:92px;border:1px solid #3ac9d8;border-radius:28px;margin:0 auto 20px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#0c3550,#09243a);box-shadow:0 0 38px #20c8d833}
+.mission-kicker{font-size:10px;letter-spacing:.2em;color:#62dce7;font-weight:900;text-transform:uppercase}
+.mission-title{font-size:clamp(30px,6vw,48px);line-height:1.05;letter-spacing:-.04em;margin:10px 0;color:#fff}
+.mission-subtitle{max-width:590px;margin:0 auto;color:#a9c3d6;font-size:14px;line-height:1.7}
+.mission-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px auto;max-width:650px}
+.mission-feature{border:1px solid #24445c;background:#0b2238;border-radius:15px;padding:13px 9px}
+.mission-feature b{display:block;color:#fff;font-size:14px;margin-bottom:4px}
+.mission-feature span{font-size:10px;color:#91adbf}
+.mission-start-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.mission-btn{border:0;border-radius:12px;padding:13px 19px;font-weight:900;font-size:12px;cursor:pointer;transition:.18s;min-height:46px}
+.mission-btn-primary{background:linear-gradient(100deg,#16b8ca,#1685b5);color:#031a2b;box-shadow:0 8px 24px #0eb9cc30}
+.mission-btn-secondary{background:#102c43;color:#d5edf7;border:1px solid #31536a}
+.mission-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.mission-best{margin-top:17px;color:#8caabd;font-size:11px}
+.mission-hud{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin-bottom:17px}
+.mission-round-label{font-size:11px;color:#9db8c9;font-weight:800;letter-spacing:.08em}
+.mission-round-label strong{display:block;color:#fff;font-size:16px;letter-spacing:0;margin-top:3px}
+.mission-stat{background:#0d2a42;border:1px solid #24465e;border-radius:12px;padding:9px 12px;text-align:center;min-width:78px}
+.mission-stat small{display:block;font-size:9px;color:#8eacbf;text-transform:uppercase;letter-spacing:.08em}
+.mission-stat b{font-size:15px;color:#fff}
+.mission-progress{height:7px;background:#18344b;border-radius:99px;overflow:hidden;margin-bottom:21px}
+.mission-progress span{height:100%;display:block;background:linear-gradient(90deg,#11b9c9,#5ce0ce);border-radius:99px;transition:width .3s}
+.mission-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.mission-type{font-size:10px;font-weight:900;letter-spacing:.13em;color:#65dce7;text-transform:uppercase}
+.mission-difficulty{font-size:10px;padding:6px 9px;border-radius:99px;background:#16344c;color:#c1dce9;font-weight:800}
+.mission-difficulty.easy{color:#7ee6bd}.mission-difficulty.medium{color:#ffd27d}.mission-difficulty.hard{color:#ff9ca7}
+.mission-card{border:1px solid #24465d;background:linear-gradient(145deg,#0c263d,#0a2035);border-radius:20px;padding:clamp(17px,4vw,27px)}
+.mission-card h2{font-size:clamp(19px,3.5vw,25px);line-height:1.35;color:#fff;margin:8px 0 13px}
+.mission-card p{color:#adc6d7;font-size:13px;line-height:1.7}
+.mission-prompt{font-size:16px!important;color:#effaff!important;font-weight:750;line-height:1.6!important}
+.mission-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mission-option{background:#102d45;border:1px solid #31536b;color:#e5f4fb;border-radius:13px;padding:14px;text-align:left;font-size:12px;font-weight:750;line-height:1.5;cursor:pointer;min-height:58px;transition:.16s}
+.mission-option:hover:not(:disabled),.match-card:hover:not(.matched):not(.locked){border-color:#4bd2dd;background:#123c55}
+.mission-option:disabled{cursor:default;opacity:.85}
+.mission-option.correct{background:#10483f;border-color:#31c69c;color:#caffec}
+.mission-option.wrong{background:#4b2634;border-color:#e77c91;color:#ffe0e7}
+.mission-option .opt-key{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#1b4862;color:#8fe7ed;margin-right:8px;font-size:10px}
+.mission-timer{display:flex;align-items:center;gap:11px;margin:17px 0 3px;padding:10px 12px;background:#0a1c2e;border:1px solid #24445b;border-radius:12px}
+.mission-timer-track{height:7px;flex:1;background:#25445a;border-radius:99px;overflow:hidden}
+.mission-timer-track span{height:100%;display:block;background:#46d6d1;border-radius:99px;transition:width .25s linear}
+.mission-timer b{font-size:12px;color:#fff;min-width:28px;text-align:right}
+.mission-feedback{margin-top:16px;border-radius:13px;padding:14px;background:#102d43;border:1px solid #31536b;color:#c4deeb;font-size:12px;line-height:1.65}
+.mission-feedback.good{border-color:#218f78;background:#103c38;color:#c8ffed}
+.mission-feedback.bad{border-color:#9c5365;background:#3b2634;color:#ffe1e8}
+.mission-feedback strong{display:block;color:#fff;font-size:14px;margin-bottom:4px}
+.mission-footer-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.mission-muted{font-size:10px;color:#86a6ba}
+.match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.match-column{display:grid;gap:9px;align-content:start}
+.match-card{border:1px solid #31536b;background:#102d45;color:#e5f4fb;border-radius:12px;padding:13px 11px;min-height:58px;font-size:11px;line-height:1.45;font-weight:750;text-align:left;cursor:pointer}
+.match-card.selected{border-color:#46d5de;background:#12465b;box-shadow:0 0 0 2px #46d5de25}
+.match-card.matched{border-color:#278d78;background:#103b37;color:#b9f6e2;opacity:.8;cursor:default}
+.match-card.locked{opacity:.5;cursor:default}
+.match-hint{font-size:10px;color:#8eacbf;margin-top:12px}
+.mystery-clues{display:grid;gap:8px;margin:16px 0}
+.mystery-clue{background:#0a1c2e;border:1px dashed #38617b;border-radius:11px;padding:11px 13px;color:#c5dce8;font-size:12px}
+.mystery-clue.revealed{border-style:solid;border-color:#2d8493;color:#e5fbff;background:#103248}
+.mystery-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.mission-result{text-align:center;padding:clamp(15px,4vw,34px) 5px}
+.mission-result-score{font-size:clamp(42px,9vw,68px);font-weight:950;line-height:1;color:#69e1e4;margin:15px 0 6px}
+.mission-result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+.mission-result-stat{background:#0d2a42;border:1px solid #25485f;border-radius:13px;padding:13px 7px}
+.mission-result-stat b{display:block;font-size:19px;color:#fff}
+.mission-result-stat span{font-size:9px;color:#8facbf;text-transform:uppercase;letter-spacing:.08em}
+.mission-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #3c7584;background:#103448;color:#a8f1ec;border-radius:99px;padding:9px 14px;font-size:11px;font-weight:900;margin:8px 0 16px}
+.mission-review{margin:22px auto 0;max-width:680px;text-align:left;background:#0b2238;border:1px solid #23465d;border-radius:15px;padding:15px}
+.mission-review h3{font-size:14px;color:#fff;margin:0 0 10px}
+.mission-review-item{padding:10px 0;border-top:1px solid #1e3c52;font-size:11px;color:#a9c4d5;line-height:1.6}
+.mission-review-item b{display:block;color:#e9f8ff;margin-bottom:3px}
+@media(max-width:620px){
+ .mission-feature-grid{grid-template-columns:1fr 1fr}
+ .mission-hud{grid-template-columns:1fr 1fr}.mission-round-label{grid-column:1/-1}
+ .mission-options{grid-template-columns:1fr}
+ .mission-result-grid{grid-template-columns:1fr 1fr 1fr}
+ .mission-shell{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.mission-shell *{transition:none!important;animation:none!important}}
+
+.quiz-top{display:flex;justify-content:space-between;gap:10px;color:#6d8094;font-size:12px;font-weight:800}
+.progress{height:8px;background:#e8eff5;border-radius:99px;overflow:hidden;margin:13px 0 27px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s}
+.question{font-size:22px;line-height:1.35;margin:0 0 20px}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;border:1px solid var(--line);background:#fbfdff;border-radius:13px;padding:14px 16px;color:#263d53;font-weight:750;font-size:13px;transition:.18s}
+.answer:hover:not(:disabled){border-color:#54c9d8;background:#f0fbfd}
+.answer.correct{border-color:#49b997;background:#e9faf4;color:#11694f}
+.answer.wrong{border-color:#e78c98;background:#fff0f2;color:#a92e43}
+.answer:disabled{cursor:default}
+.feedback{margin-top:17px;border-radius:13px;padding:14px;font-size:13px;display:none}
+.feedback.show{display:block}.feedback.good{background:#e9faf4;color:#12694f}.feedback.bad{background:#fff0f2;color:#a92e43}
+.quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.result{text-align:center;padding:22px 0}
+.score-circle{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;margin:20px auto;background:conic-gradient(var(--cyan) var(--score),#e8eff5 0);position:relative}
+.score-circle:before{content:"";position:absolute;inset:10px;background:white;border-radius:50%}
+.score-circle strong{position:relative;font-size:30px}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:25px}
+.team-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 8px 24px #09213b08;display:flex;flex-direction:column;gap:12px}
+.team-avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#dff5f7,#dce7f5);color:#176d83;font-size:22px;font-weight:900}
+.team-card h3{font-size:18px;line-height:1.3;margin:0}
+.team-card .nim{font-size:12px;color:var(--muted);margin:0}
+.team-card .instagram{display:inline-flex;align-items:center;gap:8px;color:#087f9b;font-weight:800;font-size:13px;text-decoration:none;margin-top:auto}
+.team-card .instagram:hover{color:#064c70;text-decoration:underline}
+@media(max-width:760px){.team-grid{grid-template-columns:1fr}}
+.footer{background:#061222;color:#c1d0df;padding:48px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}
+.footer p{font-size:12px;color:#8298ad;max-width:360px}
+.footer h4{font-size:12px;color:white;margin:0 0 13px}
+.footer a{display:block;font-size:12px;color:#a7bbcd;margin:7px 0}
+.footer a:hover{color:var(--cyan)}
+.copyright{border-top:1px solid #ffffff18;margin-top:32px;padding-top:18px;color:#71879d;font-size:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#0b2139;color:white;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#081629;padding:12px 20px 18px;flex-direction:column;align-items:stretch;border-bottom:1px solid #ffffff20}
+ .nav-links.open{display:flex}.nav-links a{padding:12px}.nav-links .nav-yt{margin:5px 0 0;text-align:center}.menu-btn{display:block}
+ .hero-grid{grid-template-columns:1fr;min-height:auto;padding:65px 0}.hero-art{min-height:340px}
+ .category-grid{grid-template-columns:repeat(2,1fr)}.video-feature{grid-template-columns:1fr}
+ .material-layout{grid-template-columns:1fr}.material-sidebar{position:static}.material-sidebar .filter-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+}
+@media(max-width:620px){
+ .container{width:min(100% - 30px,1160px)}.section{padding:64px 0}.nav-wrap{height:68px}.nav-links{top:68px}
+ .hero-grid{padding:55px 0}.hero-art{min-height:285px}.orbit{width:260px}.orbit.two{width:205px}.atom{transform:scale(.75)}
+ .float-card{padding:9px 11px}.fc1{left:-5px}.fc2{right:-3px}.fc3{left:0}
+ .section-head{display:block}.about-strip{grid-template-columns:1fr;gap:25px}.about-visual{min-height:240px}
+ .category-grid,.playlist-grid,.material-cards,.video-page-grid{grid-template-columns:1fr}
+ .playlist-cover{height:160px}.coming-grid{grid-template-columns:1fr}
+ .quiz-band{display:block;padding:27px}.quiz-band .btn{margin-top:20px}
+ .feature-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
+ .about-profile{grid-template-columns:1fr}.photo-placeholder{max-width:210px;width:100%;margin:auto}
+ .profile-fields{grid-template-columns:1fr}.question{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Audio control */
+.audio-settings-toggle{position:fixed;right:16px;bottom:76px;z-index:1001;border:1px solid #31536b;border-radius:50%;width:38px;height:38px;background:#0b2940;color:#dffaff;font-size:17px;box-shadow:0 8px 24px #00101f44}.audio-settings{position:fixed;right:16px;bottom:76px;z-index:1000;width:min(270px,calc(100vw - 32px));padding:15px;border:1px solid #31536b;border-radius:15px;background:#07182b;color:#eaf8ff;box-shadow:0 12px 35px #00101f66;font-size:12px}.audio-settings label{display:grid;gap:5px;margin-top:10px;color:#b8d2e1}.audio-settings input{width:100%;accent-color:#20c8d8}.audio-settings small{display:block;color:#8caabd;margin-top:9px}.audio-toggle{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;align-items:center;gap:9px;border:1px solid #3c7188;background:#071b30;color:#eafaff;border-radius:999px;padding:11px 15px;font-size:11px;font-weight:900;box-shadow:0 8px 28px #06172b35;cursor:pointer}
+.audio-toggle .audio-icon{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#123b55;color:#65e0e4;font-size:14px}
+.audio-toggle[aria-pressed="true"]{border-color:#42c9c9;background:#0b3547}
+.audio-toggle[aria-pressed="true"] .audio-icon{background:#1a6a68;color:#fff}
+@media(max-width:600px){.audio-toggle{right:12px;bottom:12px;padding:10px 12px}.audio-toggle .audio-label{max-width:90px}}
+
+
+/* SCIENCE MISSION V5 — interaction-first mini-game visuals */
+.m5-card{background:linear-gradient(145deg,#102b46,#0a1d32);border:1px solid rgba(84,216,232,.24);border-radius:20px;padding:clamp(16px,3vw,24px);color:#eef8ff;box-shadow:0 16px 38px rgba(0,0,0,.18);margin:12px 0}
+.m5-kicker{font-size:.72rem;letter-spacing:.14em;font-weight:900;color:#62ddec;text-transform:uppercase;margin-bottom:8px}
+.m5-card h2{font-size:clamp(1.15rem,3.8vw,1.65rem);line-height:1.3;margin:8px 0 12px;color:#fff}
+.m5-card p{color:#c3d5e5;line-height:1.55}
+.m5-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.m5-pill{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 9px;font-size:.7rem;color:#d6e9f7}
+.m5-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.m5-action{border:1px solid rgba(94,211,231,.4);background:#153b58;color:#f2fbff;border-radius:12px;padding:12px 14px;font-weight:800;min-height:46px;cursor:pointer}
+.m5-action.primary{background:linear-gradient(110deg,#087eaa,#1262a5);border:0}
+.m5-action:disabled{opacity:.45;cursor:not-allowed}
+.m5-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m5-choice{width:100%;border:1px solid rgba(126,191,220,.28);background:#163650;color:#f2f8ff;border-radius:13px;padding:13px;text-align:left;min-height:52px;font-weight:700;cursor:pointer;line-height:1.4}
+.m5-choice:active,.m5-action:active{transform:scale(.985)}
+.m5-choice.selected{outline:2px solid #54d8e8;background:#1a506b}
+.m5-choice.good{border-color:#4bd39a;background:#124b43}
+.m5-choice.bad{border-color:#ff7e83;background:#542b39}
+.m5-muted{font-size:.85rem;color:#a9c2d6}
+.m5-meter{display:grid;grid-template-columns:100px 1fr 40px;gap:8px;align-items:center;margin:10px 0;color:#d8eafa;font-size:.84rem}
+.m5-track{height:11px;background:#071728;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.m5-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22b7a2,#8be5b5);transition:width .35s}
+.m5-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.m5-scene{background:#0b263c;border:1px solid rgba(104,205,225,.25);border-radius:14px;padding:8px;min-width:0}
+.m5-scene b{display:block;text-align:center;color:#bfefff;font-size:.78rem;margin-bottom:6px}
+.m5-scene svg{display:block;width:100%;height:auto;border-radius:9px;touch-action:manipulation}
+.m5-hotspot{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}
+.m5-hotspot:focus{stroke:#ffe08a;outline:none}
+.m5-hotspot.found{fill:rgba(80,230,170,.25);stroke:#62efb4}
+.m5-slots{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.m5-slot{flex:1 1 100px;min-height:58px;border:1px dashed #6a9ab6;border-radius:12px;padding:9px;background:#0b2237;color:#dceefa;text-align:center}
+.m5-slot.filled{border-style:solid;border-color:#54d8e8;background:#12405a}
+.m5-evidence{border:1px solid rgba(255,209,102,.35);background:#352f25;border-radius:12px;padding:12px;color:#ffedc3;margin:8px 0}
+.m5-feedback{border-radius:13px;padding:14px;margin:14px 0;background:#123c43;border:1px solid #2b9d87;color:#e9fff8;line-height:1.55}
+.m5-feedback.bad{background:#492d37;border-color:#b95c69;color:#fff0f1}
+.m5-feedback strong{display:block;margin-bottom:5px}
+.m5-target{display:inline-block;background:#f5c75d;color:#35280a;border-radius:8px;padding:5px 9px;font-weight:900}
+.m5-progress{height:7px;background:#dbe7ef;border-radius:99px;overflow:hidden;margin:10px 0 15px}
+.m5-progress span{display:block;height:100%;background:linear-gradient(90deg,#168ab5,#54d8e8);transition:width .25s}
+@media(max-width:480px){.m5-scenes{gap:5px}.m5-scene{padding:5px}.m5-meter{grid-template-columns:84px 1fr 32px;font-size:.76rem}.m5-choice{padding:11px}.m5-grid2{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="container nav-wrap">
+  <a class="brand" href="#beranda" data-page="beranda" aria-label="Lah Kok Iso beranda">
+   <span class="brand-mark">✳</span><span>LAH KOK ISO?<small>SCIENCE • DISCOVERY • CURIOSITY</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+   <a href="#beranda" data-page="beranda" class="active">Beranda</a>
+   <a href="#materi" data-page="materi">Eksplorasi Materi</a>
+   <a href="#video" data-page="video">Video & Playlist</a>
+   <a href="#kuis" data-page="kuis">Kuis Interaktif</a>
+   <a href="#about" data-page="about">About Us</a>
+   <a class="nav-yt" href="https://www.youtube.com/@LahKokIso-i5v" target="_blank" rel="noopener">▶ YouTube</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+ </div>
+</header>
+<button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false" aria-label="Aktifkan backsound dan efek suara">
+ <span class="audio-icon" id="audioIcon">♪</span><span class="audio-label" id="audioLabel">Aktifkan Suara</span>
+</button><button class="audio-settings-toggle" id="audioSettingsToggle" type="button" aria-label="Pengaturan volume">⚙</button>
+<div class="audio-settings" id="audioSettings" hidden><strong>Pengaturan Audio</strong><label>Musik <input id="musicVolume" type="range" min="0" max="100" value="85"></label><label>Efek suara <input id="effectVolume" type="range" min="0" max="100" value="100"></label><small>Ketuk tombol suara untuk mengaktifkan audio.</small></div>
+
+<main>
+<section class="page active" id="page-beranda">
+ <section class="hero">
+  <div class="container hero-grid">
+   <div>
+    <div class="eyebrow"><span class="dot"></span> PLATFORM EKSPLORASI SAINS</div>
+    <h1>LAH KOK<br><span>ISO?</span></h1>
+    <p class="hero-lead">Sains Itu Menarik, Yuk Cari Tahu!</p>
+    <p class="hero-desc">Mengungkap fakta, memahami fenomena, dan menemukan hal menarik di balik dunia sains. Belajar hal baru bisa dimulai dari satu pertanyaan sederhana.</p>
+    <div class="actions">
+     <a class="btn btn-primary" href="#materi" data-page="materi">Mulai Eksplorasi <span>→</span></a>
+     <a class="btn btn-outline" href="https://www.youtube.com/@LahKokIso-i5v" target="_blank" rel="noopener">▶ Tonton di YouTube</a>
+    </div>
+   </div>
+   <div class="hero-art" aria-label="Ilustrasi atom dan orbit sains">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <div class="atom"><div class="atom-ring"></div><div class="atom-ring r2"></div><div class="atom-ring r3"></div><div class="atom-core"></div></div>
+    <div class="float-card fc1"><b>Curiosity first</b><small>Mulai dari rasa ingin tahu</small></div>
+    <div class="float-card fc2"><b>Explore science</b><small>Kenali dunia di sekitar kita</small></div>
+    <div class="float-card fc3"><b>Learn something new</b><small>Satu fakta, wawasan baru</small></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section white">
+  <div class="container about-strip">
+   <div class="about-visual">
+    <svg viewBox="0 0 420 280" fill="none" aria-hidden="true">
+     <circle cx="210" cy="140" r="35" fill="#54D8E8" fill-opacity=".2" stroke="#54D8E8" stroke-width="2"/>
+     <circle cx="210" cy="140" r="8" fill="#FFD166"/>
+     <ellipse cx="210" cy="140" rx="150" ry="55" stroke="#8FEAF1" stroke-width="2" transform="rotate(28 210 140)"/>
+     <ellipse cx="210" cy="140" rx="150" ry="55" stroke="#8FEAF1" stroke-width="2" transform="rotate(-28 210 140)"/>
+     <ellipse cx="210" cy="140" rx="150" ry="55" stroke="#8FEAF1" stroke-width="2" transform="rotate(90 210 140)"/>
+     <circle cx="88" cy="88" r="7" fill="#FFD166"/><circle cx="337" cy="177" r="7" fill="#54D8E8"/>
+     <path d="M50 220h320M75 238h270" stroke="#8FEAF1" stroke-opacity=".25" stroke-width="2"/>
+    </svg>
+   </div>
+   <div class="about-copy">
+    <div class="kicker">Kenalan dengan program</div>
+    <h2>Belajar sains dari hal-hal di sekitar kita.</h2>
+    <p><b>LAH KOK ISO?</b> adalah program edukasi sains yang mengajak siapa saja untuk mengenal berbagai fenomena, fakta unik, dan pengetahuan ilmiah melalui materi ringkas serta video yang mudah diikuti.</p>
+    <p>Topik pembahasan dekat dengan kehidupan sehari-hari, mulai dari lingkungan dan fenomena alam hingga keanekaragaman hayati.</p>
+    <div class="stat-row"><div class="stat"><strong>2</strong><span>Topik playlist</span></div><div class="stat"><strong>4</strong><span>Target video</span></div><div class="stat"><strong>∞</strong><span>Rasa ingin tahu</span></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="container">
+   <div class="section-head"><div><div class="kicker">Jelajahi pengetahuan</div><h2>Mulai dari topik yang kamu suka.</h2><p class="section-intro">Pilih bidang eksplorasi dan temukan pengetahuan baru melalui pembahasan yang terarah.</p></div></div>
+   <div class="category-grid">
+    <article class="category"><div class="category-icon">🌿</div><h3>Lingkungan & Ekosistem</h3><p>Hubungan makhluk hidup dengan lingkungan dan keseimbangannya.</p></article>
+    <article class="category"><div class="category-icon">🌦️</div><h3>Fenomena Alam & Iklim</h3><p>Mengenal proses alam dan dinamika iklim bumi.</p></article>
+    <article class="category"><div class="category-icon">⚛️</div><h3>Sains & Teknologi</h3><p>Konsep ilmiah dan perkembangan teknologi di sekitar kita.</p></article>
+    <article class="category"><div class="category-icon">🔎</div><h3>Fakta Sains Menarik</h3><p>Menjawab pertanyaan sederhana dengan penjelasan ilmiah.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="section white">
+  <div class="container">
+   <div class="section-head"><div><div class="kicker">Ruang eksplorasi</div><h2>Dua tema untuk mulai dipelajari.</h2><p class="section-intro">Setiap tema dilengkapi materi ringkas yang terhubung dengan konten video.</p></div><a href="#materi" data-page="materi" class="text-link">Lihat semua materi →</a></div>
+   <div class="playlist-grid">
+    <article class="playlist-card"><div class="playlist-cover cover-fire"><span class="cover-symbol">♨</span><div><small>PLAYLIST 01 • IKLIM & LINGKUNGAN</small><h3>Jejak Iklim,<br>Ancaman Karhutla</h3></div></div><div class="playlist-body"><p>Mengenal kebakaran hutan dan lahan, dampaknya, serta kaitan fenomena El Niño dan La Niña dengan kondisi iklim dan risiko karhutla.</p><div class="topic-list"><span class="tag">Karhutla</span><span class="tag">El Niño</span><span class="tag">La Niña</span><span class="tag">ENSO</span></div><div class="card-foot"><span>5 pokok bahasan</span><a href="#materi" data-page="materi" class="text-link">Pelajari →</a></div></div></article>
+    <article class="playlist-card"><div class="playlist-cover cover-wild"><span class="cover-symbol">♧</span><div><small>PLAYLIST 02 • KEANEKARAGAMAN HAYATI</small><h3>Ancaman Tersembunyi:<br>Invasi Satwa</h3></div></div><div class="playlist-body"><p>Mengenal spesies invasif, karakteristiknya, serta potensi dampaknya terhadap satwa asli dan keseimbangan ekosistem lokal.</p><div class="topic-list"><span class="tag">Spesies invasif</span><span class="tag">Satwa lokal</span><span class="tag">Ekosistem</span></div><div class="card-foot"><span>5 pokok bahasan</span><a href="#materi" data-page="materi" class="text-link">Pelajari →</a></div></div></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="container">
+   <div class="section-head"><div><div class="kicker">Video pilihan</div><h2>Tonton, amati, dan pahami.</h2></div><a href="#video" data-page="video" class="text-link">Semua video →</a></div>
+   <div class="video-feature">
+    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ndixi5ohAGQ" title="LAH KOK ISO? El Niño, La Niña, ENSO dan Karhutla" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video-info"><span class="pill">VIDEO TERSEDIA • PLAYLIST KARHUTLA</span><h3>El Niño, La Niña, ENSO, dan Kaitannya dengan Karhutla</h3><p>Simak pembahasan mengenai fenomena iklim dan bagaimana perubahan pola curah hujan dapat berkaitan dengan meningkatnya risiko kebakaran hutan dan lahan.</p><a class="btn btn-dark" href="https://youtu.be/ndixi5ohAGQ?si=0ggpDMDRhV4V-a66" target="_blank" rel="noopener">Tonton di YouTube ↗</a></div>
+   </div>
+  </div>
+ </section>
+ <section class="section white"><div class="container"><div class="quiz-band"><div><div class="kicker">Uji pemahaman</div><h2>Sudah siap menjawab rasa penasaranmu?</h2><p>Coba kuis singkat untuk menguji pemahamanmu tentang fenomena iklim, karhutla, dan spesies invasif.</p></div><a href="#kuis" data-page="kuis" class="btn btn-primary">Mulai Kuis →</a></div></div></section>
+</section>
+
+<section class="page" id="page-materi">
+ <div class="page-hero"><div class="container"><div class="eyebrow"><span class="dot"></span> BELAJAR & EKSPLORASI</div><h1>Eksplorasi Materi</h1><p>Pelajari konsep sains secara bertahap. Pilih topik, baca penjelasannya, lalu lanjutkan dengan video dan kuis untuk memperkuat pemahaman.</p></div></div>
+ <section class="section"><div class="container material-layout">
+  <aside class="material-sidebar"><h3>Kelompok Materi</h3><div class="filter-wrap"><button class="filter-btn active" data-filter="all">✦ Semua Materi</button><button class="filter-btn" data-filter="karhutla">🌦️ Jejak Iklim & Karhutla</button><button class="filter-btn" data-filter="satwa">🐾 Invasi Satwa</button></div></aside>
+  <div><div class="material-cards" id="materialCards"></div><div class="detail-box" id="materialDetail"><p class="note">Pilih salah satu materi untuk membaca pembahasan lengkap.</p><h3>Mulai dari rasa ingin tahu.</h3><p>Setiap topik disusun dalam bagian-bagian singkat agar lebih mudah dipahami.</p></div></div>
+ </div></section>
+</section>
+
+<section class="page" id="page-video">
+ <div class="page-hero"><div class="container"><div class="eyebrow"><span class="dot"></span> TONTON & JELAJAHI</div><h1>Video & Playlist</h1><p>Pilih tema yang ingin kamu jelajahi. Setiap playlist punya cerita dan pertanyaan sainsnya sendiri.</p></div></div>
+ <section class="section"><div class="container">
+  <div id="playlistChooser">
+   <div class="section-head"><div><div class="kicker">PILIH PETUALANGANMU</div><h2>Jelajahi Playlist</h2><p class="section-intro">Pilih salah satu playlist untuk melihat video yang tersedia dan konten yang akan datang.</p></div><span class="tag">2 PLAYLIST • 4 SLOT VIDEO</span></div>
+   <div class="playlist-grid">
+    <button class="playlist-choice" type="button" data-open-playlist="karhutla" aria-label="Buka playlist Jejak Iklim, Ancaman Karhutla">
+     <article class="playlist-card"><div class="playlist-cover cover-fire"><span class="cover-symbol">♨</span><div><small>PLAYLIST 01 • IKLIM & LINGKUNGAN</small><h3>Jejak Iklim,<br>Ancaman Karhutla</h3></div></div><div class="playlist-body"><p>Benarkah perubahan iklim bisa membuat suatu wilayah lebih rentan terhadap kebakaran hutan dan lahan?</p><div class="topic-list"><span class="tag">Karhutla</span><span class="tag">El Niño</span><span class="tag">La Niña</span><span class="tag">ENSO</span></div><div class="card-foot"><span>1 video tersedia</span><span class="text-link">Lihat playlist →</span></div></div></article>
+    </button>
+    <button class="playlist-choice" type="button" data-open-playlist="satwa" aria-label="Buka playlist Ancaman Tersembunyi, Invasi Satwa">
+     <article class="playlist-card"><div class="playlist-cover cover-wild"><span class="cover-symbol">♧</span><div><small>PLAYLIST 02 • KEANEKARAGAMAN HAYATI</small><h3>Ancaman Tersembunyi:<br>Invasi Satwa</h3></div></div><div class="playlist-body"><p>Bagaimana kehadiran satu jenis satwa dapat mengubah keseimbangan ekosistem yang sudah terbentuk?</p><div class="topic-list"><span class="tag">Spesies invasif</span><span class="tag">Satwa lokal</span><span class="tag">Ekosistem</span></div><div class="card-foot"><span>Segera hadir</span><span class="text-link">Lihat playlist →</span></div></div></article>
+    </button>
+   </div>
+   <div class="quiz-band" style="margin-top:35px"><div><div class="kicker">LANJUTKAN EKSPLORASI</div><h2>Sudah punya playlist pilihan?</h2><p>Setelah menonton, uji pemahamanmu melalui kuis interaktif.</p></div><a href="#kuis" data-page="kuis" class="btn btn-primary">Coba Kuis →</a></div>
+  </div>
+  <div id="playlistDetail" hidden>
+   <div class="playlist-detail-head"><div><button class="btn btn-light" type="button" id="backToPlaylists">← Semua Playlist</button><div class="kicker" id="playlistEyebrow" style="margin-top:18px">PLAYLIST</div><h2 id="playlistTitle">Judul Playlist</h2><p class="section-intro" id="playlistDescription"></p></div><span class="tag" id="playlistCount"></span></div>
+   <div id="playlistVideos" class="playlist-video-list"></div>
+  </div>
+  <div style="text-align:center;margin-top:38px"><a class="btn btn-primary" href="https://www.youtube.com/@LahKokIso-i5v" target="_blank" rel="noopener">Kunjungi Channel YouTube ↗</a></div>
+ </div></section>
+</section>
+
+<section class="page" id="page-kuis">
+ <div class="page-hero"><div class="container"><div class="eyebrow"><span class="dot"></span> PLAY • LEARN • DISCOVER</div><h1>Science Mission</h1><p>Masuki petualangan sains penuh kejutan. Selidiki fenomena lingkungan, pecahkan tantangan, dan kumpulkan XP!</p></div></div>
+ <section class="section"><div class="container"><div class="quiz-shell mission-shell" id="quizShell"></div></div></section>
+</section>
+
+<section class="page" id="page-about">
+ <div class="page-hero"><div class="container"><div class="eyebrow"><span class="dot"></span> DI BALIK PROGRAM</div><h1>About Us</h1><p>Mengenal tujuan, gagasan, dan pengembang di balik platform edukasi sains LAH KOK ISO?.</p></div></div>
+ <section class="section"><div class="container">
+  <div class="about-strip" style="margin-bottom:35px"><div><div class="kicker">Tentang LAH KOK ISO?</div><h2>Rasa ingin tahu adalah awal dari pengetahuan.</h2><p class="section-intro">LAH KOK ISO? dikembangkan sebagai media pendamping kanal YouTube yang menyajikan informasi sains dengan cara yang komunikatif dan mudah dijelajahi. Website ini menghubungkan materi bacaan, video, dan kuis dalam satu pengalaman belajar.</p></div><div class="about-visual"><div style="text-align:center;padding:25px"><div style="font-size:64px">✳</div><h2 style="font-size:32px;margin:8px 0">LAH KOK ISO?</h2><p style="color:#b5d8e5;font-size:12px">Mengungkap • Memahami • Menjelajahi</p></div></div></div>
+  <div class="feature-grid" style="margin-bottom:35px">
+   <article class="feature"><div class="num">01 / LATAR BELAKANG</div><h3>Berangkat dari pertanyaan.</h3><p>Banyak fenomena sains hadir di sekitar kita, tetapi belum tentu dipahami. Program ini mengajak audiens mencari penjelasan di balik fenomena tersebut.</p></article>
+   <article class="feature"><div class="num">02 / TUJUAN</div><h3>Membuat sains lebih dekat.</h3><p>Menyediakan media belajar yang informatif, menarik, dan mendorong audiens berpikir kritis terhadap informasi.</p></article>
+   <article class="feature"><div class="num">03 / PENDEKATAN</div><h3>Belajar melalui beragam media.</h3><p>Materi, video, ilustrasi, dan kuis disusun agar pengguna dapat belajar secara mandiri dan aktif.</p></article>
+  </div>
+  <div style="margin-top:42px">
+   <div class="kicker">TIM PENGEMBANG</div>
+   <h2 style="font-size:29px;margin:8px 0">Di Balik LAH KOK ISO?</h2>
+   <p class="section-intro">LAH KOK ISO? merupakan program edukasi digital yang dikembangkan untuk menyampaikan berbagai informasi dan fakta sains secara menarik, informatif, dan mudah dipahami melalui media digital.</p>
+   <div class="team-grid">
+    <article class="team-card"><div class="team-avatar">R</div><h3>Mohammad Ragil Al Yasini</h3><p class="nim">NIM: 250121621608</p><a class="instagram" href="https://www.instagram.com/mragilaly?hvrq=MThhNWQ0MG93dzJ6Ng==" target="_blank" rel="noopener">◎ Instagram ↗</a></article>
+    <article class="team-card"><div class="team-avatar">A</div><h3>Muhammad Abel Maulana</h3><p class="nim">NIM: 250121619441</p><a class="instagram" href="https://www.instagram.com/maulanaaabell_?hvrq=MXAyc3I4cTI2YjZ1dQ==" target="_blank" rel="noopener">◎ Instagram ↗</a></article>
+    <article class="team-card"><div class="team-avatar">N</div><h3>Niken Brilian Syahnifajar</h3><p class="nim">NIM: 250121603544</p><a class="instagram" href="https://www.instagram.com/brilianiken_?lqvp=OGZraTF1NnR5ajkz" target="_blank" rel="noopener">◎ Instagram ↗</a></article>
+    <article class="team-card"><div class="team-avatar">S</div><h3>Safira Nur Aini</h3><p class="nim">NIM: 250121603135</p><a class="instagram" href="https://www.instagram.com/sfrnran?evlk=emtoemQzYTZiazVt" target="_blank" rel="noopener">◎ Instagram ↗</a></article>
+   </div>
+  </div>
+ </div></section>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><a class="brand" href="#beranda" data-page="beranda"><span class="brand-mark">✳</span><span>LAH KOK ISO?<small>SCIENCE • DISCOVERY • CURIOSITY</small></span></a><p>Platform eksplorasi sains yang mengajak siapa saja mengungkap fakta, memahami fenomena, dan menemukan hal menarik di sekitar kita.</p></div>
+   <div><h4>JELAJAHI</h4><a href="#beranda" data-page="beranda">Beranda</a><a href="#materi" data-page="materi">Eksplorasi Materi</a><a href="#video" data-page="video">Video & Playlist</a><a href="#kuis" data-page="kuis">Kuis Interaktif</a></div>
+   <div><h4>TERHUBUNG</h4><a href="#about" data-page="about">About Us</a><a href="https://www.youtube.com/@LahKokIso-i5v" target="_blank" rel="noopener">YouTube Channel ↗</a><a href="https://youtu.be/ndixi5ohAGQ?si=0ggpDMDRhV4V-a66" target="_blank" rel="noopener">Video terbaru ↗</a></div>
+  </div>
+  <div class="copyright">© <span id="year"></span> LAH KOK ISO? • Media edukasi sains. Dibuat untuk mendukung pembelajaran dan eksplorasi pengetahuan.</div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Navigasi satu halaman */
+const pages = ["beranda","materi","video","kuis","about"];
+function showPage(name){
+  if(!pages.includes(name)) name="beranda";
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+  document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===name && a.closest(".nav-links")));
+  document.getElementById("navLinks").classList.remove("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="kuis"){
+   LKI_AUDIO.setTrack("game");
+   if(!quizStarted) renderQuizIntro();
+  }else{
+   LKI_AUDIO.setTrack("site");
+  }
+}
+document.addEventListener("click",e=>{
+ const link=e.target.closest("[data-page]");
+ if(link){e.preventDefault();const name=link.dataset.page;history.pushState({page:name},"","#"+name);showPage(name);}
+});
+window.addEventListener("popstate",()=>showPage(location.hash.replace("#","")||"beranda"));
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ const nav=document.getElementById("navLinks");nav.classList.toggle("open");
+ document.getElementById("menuBtn").setAttribute("aria-expanded",nav.classList.contains("open")?"true":"false");
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* Materi ringkas: tiap materi memiliki tujuan, uraian, fakta, dan kesimpulan. */
+const materials=[
+ {id:"m1",group:"karhutla",icon:"🌳",tag:"KARHUTLA",title:"Apa Itu Kebakaran Hutan dan Lahan?",desc:"Mengenal pengertian karhutla dan bagaimana api dapat menyebar di kawasan vegetasi.",body:[
+ ["Pengertian","Kebakaran hutan dan lahan (karhutla) adalah peristiwa terbakarnya vegetasi, bahan organik, atau lahan pada kawasan hutan maupun nonhutan. Kebakaran dapat terjadi di permukaan tanah dan, pada lahan gambut, dapat merambat di bawah permukaan."],
+ ["Mengapa bisa terjadi?","Api membutuhkan bahan bakar, oksigen, dan sumber panas. Kondisi kering membuat daun, ranting, rumput, dan bahan organik lebih mudah terbakar. Aktivitas manusia seperti pembukaan lahan dengan api dapat menjadi pemicu, sementara petir juga dapat memicu kebakaran dalam kondisi tertentu."],
+ ["Mengapa gambut perlu perhatian?","Gambut menyimpan bahan organik yang dapat terbakar ketika mengering. Api pada gambut bisa bertahan di bawah permukaan dan sulit dipadamkan sepenuhnya."]
+ ],fact:"Karhutla tidak selalu hanya berupa kobaran api yang terlihat. Pada lahan gambut, pembakaran dapat berlangsung di bawah permukaan tanah.",summary:"Karhutla terjadi ketika sumber panas bertemu bahan yang mudah terbakar dalam kondisi yang mendukung. Pencegahan sumber api dan pengelolaan lahan yang baik sangat penting."},
+ {id:"m2",group:"karhutla",icon:"🔥",tag:"KARHUTLA",title:"Faktor Penyebab dan Pemicu Karhutla",desc:"Memahami hubungan cuaca, kondisi lahan, bahan bakar, dan aktivitas manusia.",body:[
+ ["Kondisi lingkungan","Suhu tinggi, kelembapan rendah, angin, dan periode tanpa hujan dapat membuat vegetasi mengering. Bahan bakar yang kering lebih mudah menyala dan api dapat menyebar lebih cepat."],
+ ["Aktivitas manusia","Pembukaan lahan dengan cara membakar, pembakaran sampah yang tidak terkendali, atau kelalaian terhadap api dapat menjadi pemicu kebakaran. Karena itu, perilaku manusia berperan besar dalam pencegahan."],
+ ["Faktor alam dan interaksi","Petir dapat menjadi sumber penyalaan di sejumlah wilayah. Namun, tingkat risiko kebakaran dipengaruhi oleh interaksi banyak faktor, bukan satu penyebab tunggal."]
+ ],fact:"Cuaca kering meningkatkan kerentanan lahan, tetapi keberadaan sumber penyalaan juga menentukan apakah kebakaran benar-benar terjadi.",summary:"Risiko karhutla terbentuk dari gabungan kondisi cuaca, karakteristik lahan, ketersediaan bahan bakar, dan sumber api."},
+ {id:"m3",group:"karhutla",icon:"🌫️",tag:"DAMPAK",title:"Dampak Karhutla bagi Lingkungan dan Kehidupan",desc:"Menelusuri dampak asap, kerusakan habitat, dan gangguan aktivitas masyarakat.",body:[
+ ["Kesehatan dan aktivitas","Asap kebakaran mengandung partikel dan gas yang dapat menurunkan kualitas udara. Paparan asap dapat mengiritasi mata dan saluran pernapasan serta memperburuk kondisi pada kelompok rentan. Asap juga dapat mengganggu transportasi dan kegiatan belajar."],
+ ["Ekosistem dan keanekaragaman hayati","Kebakaran dapat merusak habitat, membunuh organisme, mengubah struktur vegetasi, dan mengganggu hubungan antarspesies. Pemulihan ekosistem membutuhkan waktu yang berbeda-beda sesuai tingkat kerusakan."],
+ ["Iklim dan ekonomi","Pembakaran biomassa melepaskan gas dan partikel ke atmosfer. Kebakaran juga dapat menyebabkan kerugian ekonomi, mengganggu mata pencaharian, dan menambah biaya penanganan."]
+ ],fact:"Dampak asap dapat meluas melewati lokasi kebakaran karena partikel terbawa angin ke wilayah lain.",summary:"Karhutla bukan hanya masalah api. Dampaknya dapat menjalar ke kesehatan, pendidikan, ekonomi, iklim, dan keberlanjutan ekosistem."},
+ {id:"m4",group:"karhutla",icon:"🌡️",tag:"FENOMENA IKLIM",title:"Mengenal El Niño, La Niña, dan ENSO",desc:"Memahami fase iklim alami di Samudra Pasifik tropis dan pengaruhnya terhadap pola cuaca.",body:[
+ ["Apa itu ENSO?","El Niño–Southern Oscillation (ENSO) adalah pola variasi iklim alami yang melibatkan perubahan suhu permukaan laut di Pasifik tropis bagian tengah dan timur serta perubahan sirkulasi atmosfer di kawasan tropis."],
+ ["El Niño","El Niño merupakan fase hangat ENSO. Di banyak wilayah Indonesia, El Niño sering berkaitan dengan berkurangnya curah hujan dan musim kering yang lebih panjang, meskipun dampaknya dapat berbeda menurut wilayah dan musim."],
+ ["La Niña","La Niña merupakan fase dingin ENSO. Di banyak wilayah Indonesia, La Niña cenderung meningkatkan peluang curah hujan, tetapi dampak aktual tetap dipengaruhi faktor iklim lain."],
+ ["ENSO netral","Pada kondisi netral, indikator laut dan atmosfer tidak menunjukkan karakteristik kuat El Niño maupun La Niña. Kondisi netral bukan berarti cuaca selalu normal atau tidak berubah."]
+ ],fact:"El Niño dan La Niña adalah bagian dari ENSO. Keduanya memengaruhi peluang pola hujan, bukan menentukan cuaca setiap lokasi secara pasti.",summary:"ENSO merupakan pola iklim laut-atmosfer. El Niño dan La Niña dapat memengaruhi curah hujan di Indonesia, tetapi dampaknya bervariasi."},
+ {id:"m5",group:"karhutla",icon:"🌧️",tag:"IKLIM & KARHUTLA",title:"Bagaimana ENSO Berkaitan dengan Risiko Karhutla?",desc:"Menghubungkan perubahan curah hujan, kekeringan, dan kerentanan lahan terhadap kebakaran.",body:[
+ ["Rantai keterkaitan","Pada sebagian wilayah Indonesia, El Niño dapat berkontribusi terhadap kondisi lebih kering. Jika periode kering berlangsung lama, kelembapan tanah dan vegetasi dapat menurun sehingga bahan organik lebih mudah terbakar."],
+ ["Bukan hubungan sebab-akibat tunggal","El Niño tidak otomatis menyebabkan karhutla. Kebakaran tetap memerlukan sumber penyalaan dan dipengaruhi tata kelola lahan, kondisi vegetasi, angin, serta faktor cuaca lokal."],
+ ["Bagaimana dengan La Niña?","La Niña sering meningkatkan peluang kondisi lebih basah di sebagian wilayah Indonesia. Namun, hal ini tidak berarti risiko kebakaran selalu hilang. Kondisi lokal dan waktu kejadian tetap perlu diperhatikan."],
+ ["Pencegahan","Pencegahan mencakup larangan pembakaran lahan, pemantauan titik panas, pengelolaan muka air gambut, kesiapsiagaan masyarakat, dan respons cepat terhadap sumber api."]
+ ],fact:"Cara paling tepat memahami kaitan ENSO dan karhutla adalah sebagai perubahan kondisi iklim yang dapat meningkatkan atau menurunkan kerentanan, bukan sebagai penyebab tunggal.",summary:"ENSO dapat memengaruhi kondisi yang mendukung kebakaran, tetapi risiko karhutla juga sangat ditentukan aktivitas manusia dan pengelolaan lahan."},
+ {id:"m6",group:"satwa",icon:"🧭",tag:"SPESIES INVASIF",title:"Apa Itu Spesies Invasif?",desc:"Membedakan spesies asing, spesies introduksi, dan spesies invasif.",body:[
+ ["Pengertian","Spesies asing atau non-native adalah organisme yang berada di luar wilayah sebaran alaminya karena perpindahan yang umumnya dibantu manusia. Sebagian spesies asing dapat berkembang dan menyebar hingga menimbulkan dampak negatif; spesies seperti inilah yang disebut invasif."],
+ ["Tidak semua spesies asing invasif","Status invasif tidak hanya ditentukan karena suatu spesies berasal dari luar. Perlu dilihat apakah spesies tersebut mampu menetap, menyebar, dan menimbulkan dampak ekologis, ekonomi, atau sosial."],
+ ["Bagaimana spesies berpindah?","Perpindahan dapat terjadi secara sengaja, misalnya untuk budidaya atau perdagangan, maupun tidak sengaja melalui transportasi, komoditas, dan aktivitas manusia lainnya."]
+ ],fact:"Spesies asing dan spesies invasif bukan istilah yang sepenuhnya sama. Tidak semua spesies yang diperkenalkan ke wilayah baru menjadi invasif.",summary:"Spesies invasif adalah spesies non-asli yang menyebar dan menimbulkan dampak merugikan. Penilaian harus berdasarkan bukti dan konteks wilayah."},
+ {id:"m7",group:"satwa",icon:"🐾",tag:"KEANEKARAGAMAN HAYATI",title:"Satwa Asli dan Satwa Invasif: Apa Bedanya?",desc:"Mengenali asal sebaran spesies dan dampak ekologisnya.",body:[
+ ["Satwa asli","Satwa asli merupakan bagian dari keanekaragaman hayati yang secara alami terdapat di suatu wilayah. Satwa endemik adalah satwa asli yang sebaran alaminya terbatas pada wilayah tertentu."],
+ ["Satwa introduksi","Satwa introduksi atau asing berada di luar wilayah sebaran alaminya akibat perpindahan, sering kali karena aktivitas manusia. Kehadirannya belum tentu menimbulkan masalah."],
+ ["Satwa invasif","Satwa invasif adalah satwa asing yang mampu menetap dan menyebar serta menimbulkan dampak negatif, misalnya melalui persaingan, pemangsaan, penyebaran penyakit, atau perubahan habitat."]
+ ],fact:"Satu spesies dapat berstatus invasif di suatu wilayah, tetapi tidak disebut invasif di wilayah asal alaminya.",summary:"Perbedaan utama terletak pada asal sebaran alami dan dampak yang ditimbulkan di wilayah baru."},
+ {id:"m8",group:"satwa",icon:"🌱",tag:"EKOSISTEM",title:"Bagaimana Spesies Invasif Mengubah Ekosistem?",desc:"Mempelajari beberapa jalur dampak terhadap spesies lokal dan jaringan makanan.",body:[
+ ["Persaingan sumber daya","Spesies invasif dapat bersaing dengan spesies lokal untuk mendapatkan makanan, ruang, tempat berlindung, atau lokasi berkembang biak."],
+ ["Pemangsaan dan penyakit","Sebagian spesies invasif dapat memangsa spesies lokal yang tidak memiliki pertahanan terhadap predator baru. Spesies pendatang juga berpotensi membawa patogen atau parasit."],
+ ["Perubahan habitat dan rantai makanan","Aktivitas spesies invasif dapat mengubah struktur habitat, kualitas air, vegetasi, atau hubungan dalam rantai makanan. Dampaknya dapat merambat ke bagian ekosistem lain."]
+ ],fact:"Dampak invasi tidak selalu langsung terlihat. Perubahan kecil pada satu populasi dapat memengaruhi hubungan ekologis yang lebih luas.",summary:"Spesies invasif dapat memengaruhi ekosistem melalui kompetisi, pemangsaan, penyakit, dan perubahan habitat."},
+ {id:"m9",group:"satwa",icon:"🐟",tag:"CONTOH KASUS",title:"Contoh Spesies Invasif dan Dampaknya",desc:"Melihat contoh yang sering dibahas dalam kajian keanekaragaman hayati.",body:[
+ ["Ikan sapu-sapu","Di sejumlah perairan Indonesia, ikan sapu-sapu yang diperkenalkan dari luar wilayah sebaran alaminya menjadi perhatian karena populasinya dapat melimpah. Dampaknya perlu dinilai berdasarkan lokasi dan bukti ekologis setempat."],
+ ["Keong mas","Keong mas (Pomacea canaliculata) berasal dari Amerika Selatan dan dikenal sebagai hama pada sejumlah sistem pertanian padi di Asia. Kerusakan tanaman muda dapat menimbulkan kerugian bagi petani."],
+ ["Pentingnya konteks","Contoh spesies dan dampaknya dapat berbeda antarwilayah. Identifikasi spesies, asal sebaran, dan bukti dampak lokal diperlukan sebelum menyimpulkan status invasif."]
+ ],fact:"Sebelum menyebut suatu satwa invasif, periksa identitas spesies, asal sebaran alaminya, serta bukti dampaknya di wilayah yang dibahas.",summary:"Contoh spesies invasif harus dibahas dengan konteks wilayah dan bukti ilmiah, bukan hanya karena spesies tersebut terlihat asing."},
+ {id:"m10",group:"satwa",icon:"🛡️",tag:"KONSERVASI",title:"Mencegah dan Mengelola Invasi Satwa",desc:"Mengenal langkah pencegahan, pemantauan, dan pengelolaan yang bertanggung jawab.",body:[
+ ["Pencegahan jalur masuk","Pengawasan perdagangan dan perpindahan organisme, pemeriksaan komoditas, serta edukasi masyarakat dapat membantu mencegah spesies berisiko masuk ke habitat baru."],
+ ["Deteksi dini","Pemantauan membantu menemukan spesies baru sebelum populasinya meluas. Identifikasi yang benar penting agar respons tidak salah sasaran."],
+ ["Pengelolaan berbasis bukti","Pilihan penanganan dapat mencakup pengendalian populasi, pemulihan habitat, atau tindakan lain sesuai kajian ahli dan aturan yang berlaku. Pelepasan satwa ke alam bukan solusi yang aman."]
+ ],fact:"Jangan melepasliarkan hewan peliharaan atau organisme dari luar ke lingkungan. Tindakan tersebut dapat menimbulkan risiko ekologis.",summary:"Pencegahan, deteksi dini, identifikasi tepat, dan pengelolaan berbasis bukti merupakan bagian penting dalam menangani spesies invasif."}
+];
+function renderMaterials(filter="all"){
+ const root=document.getElementById("materialCards");
+ root.innerHTML=materials.filter(m=>filter==="all"||m.group===filter).map(m=>`<article class="material-card"><div class="mini-icon">${m.icon}</div><span class="tag">${m.tag}</span><h3>${m.title}</h3><p>${m.desc}</p><button class="btn btn-light" data-material="${m.id}">Baca Materi →</button></article>`).join("");
+ root.querySelectorAll("[data-material]").forEach(btn=>btn.addEventListener("click",()=>openMaterial(btn.dataset.material)));
+}
+const materialTeasers={
+ m1:{question:"Kalau api terlihat sudah padam, apakah berarti bahaya karhutla benar-benar selesai?",intro:"Kebakaran hutan dan lahan tidak selalu terlihat seperti kobaran api besar. Ada kondisi tertentu yang membuat proses pembakaran jauh lebih sulit dikenali.",clues:["Api permukaan","Lahan gambut","Panas tersembunyi"],cta:"Cari tahu lewat video karhutla"},
+ m2:{question:"Mengapa lahan yang sama bisa aman pada satu waktu, tetapi sangat mudah terbakar pada waktu lain?",intro:"Jawabannya tidak hanya soal ada atau tidaknya api. Cuaca, kondisi vegetasi, dan aktivitas manusia dapat saling berkaitan.",clues:["Cuaca kering","Bahan bakar alami","Aktivitas manusia"],cta:"Telusuri kaitan iklim dan karhutla"},
+ m3:{question:"Apakah dampak kebakaran hanya dirasakan oleh orang yang tinggal dekat hutan?",intro:"Asap dan perubahan lingkungan dapat bergerak melampaui batas lokasi kebakaran. Dampaknya bisa menjalar ke banyak aspek kehidupan.",clues:["Kualitas udara","Habitat satwa","Aktivitas harian"],cta:"Lihat pembahasan di playlist"},
+ m4:{question:"Bagaimana perubahan suhu laut di Samudra Pasifik bisa berkaitan dengan cuaca di Indonesia?",intro:"Ada pola interaksi laut dan atmosfer yang dapat memengaruhi peluang hujan di berbagai wilayah. Dua istilah yang sering muncul adalah El Niño dan La Niña.",clues:["Samudra Pasifik","El Niño","La Niña","ENSO"],cta:"Tonton penjelasan fenomena iklim"},
+ m5:{question:"Apakah El Niño otomatis menyebabkan kebakaran hutan dan lahan?",intro:"Hubungan antara fenomena iklim dan karhutla ternyata tidak sesederhana sebab dan akibat langsung. Ada beberapa kondisi yang perlu terjadi secara bersamaan.",clues:["Periode kering","Kelembapan lahan","Sumber penyalaan"],cta:"Temukan jawabannya di video"},
+ m6:{question:"Kalau seekor hewan berasal dari luar suatu wilayah, apakah otomatis berbahaya bagi ekosistem?",intro:"Tidak semua spesies pendatang menjadi ancaman. Ada satu perbedaan penting yang menentukan kapan sebuah spesies mulai disebut invasif.",clues:["Spesies asing","Penyebaran","Dampak ekologis"],cta:"Ikuti playlist invasi satwa"},
+ m7:{question:"Apa yang membuat satwa disebut asli, introduksi, atau invasif?",intro:"Ketiganya sering dianggap sama, padahal ada perbedaan mendasar yang berkaitan dengan asal sebaran alami dan dampaknya.",clues:["Asal sebaran","Spesies introduksi","Status invasif"],cta:"Jelajahi playlist invasi satwa"},
+ m8:{question:"Bagaimana satu jenis satwa bisa mengganggu keseimbangan seluruh ekosistem?",intro:"Perubahan pada satu populasi dapat memengaruhi hubungan antarorganisme. Dampaknya bisa muncul melalui beberapa jalur yang tidak selalu terlihat langsung.",clues:["Persaingan","Pemangsaan","Rantai makanan"],cta:"Ikuti playlist invasi satwa"},
+ m9:{question:"Mengapa beberapa satwa yang terlihat biasa saja bisa menjadi perhatian di lingkungan baru?",intro:"Status suatu spesies tidak cukup ditentukan dari penampilannya. Kita perlu melihat asal, persebaran, dan bukti dampak di wilayah tertentu.",clues:["Contoh spesies","Habitat baru","Bukti dampak"],cta:"Kenali topiknya di playlist"},
+ m10:{question:"Bisakah penyebaran spesies invasif dicegah sebelum dampaknya meluas?",intro:"Pencegahan sering kali lebih efektif daripada menunggu masalah menjadi besar. Namun, langkah awal apa yang paling penting dilakukan?",clues:["Deteksi dini","Pemantauan","Pengelolaan berbasis bukti"],cta:"Pelajari lebih lanjut di playlist"}
+};
+function openMaterial(id){
+ const m=materials.find(x=>x.id===id);if(!m)return;
+ const t=materialTeasers[id]||{question:"Apa hal menarik yang belum kamu ketahui dari topik ini?",intro:m.desc,clues:["Fakta sains","Fenomena","Pertanyaan menarik"],cta:"Lihat playlist"};
+ const playlist=m.group==="karhutla"?"karhutla":"satwa";
+ const detail=document.getElementById("materialDetail");
+ detail.innerHTML=`<div class="teaser-panel"><div class="kicker">${m.tag} • PEMANTIK RASA INGIN TAHU</div><h3>${m.icon} ${m.title}</h3><p>${t.intro}</p><div class="teaser-question">${t.question}</div><p class="note">Di bagian ini kamu baru mendapat gambaran awal. Penjelasan lengkap dan pembahasan lebih dalam ada di rangkaian video LAH KOK ISO?</p><div class="teaser-clues">${t.clues.map(x=>`<span>${x}</span>`).join("")}</div><div class="teaser-actions"><button class="btn btn-dark" type="button" data-go-playlist="${playlist}">${t.cta} →</button><button class="btn btn-light" type="button" id="backToMaterialList">Pilih materi lain</button></div></div>`;
+ detail.querySelector("[data-go-playlist]").addEventListener("click",()=>openPlaylist(playlist));
+ detail.querySelector("#backToMaterialList").addEventListener("click",()=>document.getElementById("materialCards").scrollIntoView({behavior:"smooth",block:"start"}));
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===btn));renderMaterials(btn.dataset.filter);
+}));
+renderMaterials();
+
+/* Interaksi playlist: tampilkan daftar playlist terlebih dahulu, lalu video setelah dipilih. */
+const playlistData={
+ karhutla:{
+  eyebrow:"PLAYLIST 01 • IKLIM & LINGKUNGAN",
+  title:"Jejak Iklim, Ancaman Karhutla",
+  description:"Jelajahi hubungan antara kondisi iklim, lingkungan, dan risiko kebakaran hutan dan lahan.",
+  videos:[
+   {available:true,title:"LAH KOK ISO? Episode 2 — El Niño, La Niña, ENSO, dan Kaitannya dengan Karhutla",description:"Video yang membahas fenomena iklim dan kaitannya dengan kondisi lingkungan serta risiko karhutla.",url:"https://youtu.be/ndixi5ohAGQ?si=0ggpDMDRhV4V-a66"},
+   {available:false,title:"Video berikutnya",description:"Slot video kedua dalam playlist ini akan diisi setelah konten dipublikasikan."}
+  ]
+ },
+ satwa:{
+  eyebrow:"PLAYLIST 02 • KEANEKARAGAMAN HAYATI",
+  title:"Ancaman Tersembunyi: Invasi Satwa",
+  description:"Kenali spesies invasif dan bagaimana kehadirannya berpotensi mengubah keseimbangan ekosistem.",
+  videos:[
+   {available:false,title:"Video berikutnya",description:"Slot video ketiga akan ditambahkan setelah konten dipublikasikan."},
+   {available:false,title:"Video selanjutnya",description:"Slot video keempat akan ditambahkan setelah konten dipublikasikan."}
+  ]
+ }
+};
+function openPlaylist(key){
+ const data=playlistData[key];if(!data)return;
+ document.getElementById("playlistChooser").hidden=true;
+ document.getElementById("playlistDetail").hidden=false;
+ document.getElementById("playlistEyebrow").textContent=data.eyebrow;
+ document.getElementById("playlistTitle").textContent=data.title;
+ document.getElementById("playlistDescription").textContent=data.description;
+ document.getElementById("playlistCount").textContent=data.videos.filter(v=>v.available).length+" video tersedia • "+data.videos.length+" slot";
+ document.getElementById("playlistVideos").innerHTML=data.videos.map((v,i)=>v.available
+  ? `<article class="playlist-video-row"><div class="playlist-video-thumb">▶</div><div><span class="tag">VIDEO TERSEDIA</span><h3>${v.title}</h3><p>${v.description}</p><a class="btn btn-dark" href="${v.url}" target="_blank" rel="noopener">Tonton di YouTube ↗</a></div></article>`
+  : `<article class="playlist-video-row"><div class="playlist-video-thumb">＋</div><div><span class="tag">SEGERA HADIR</span><h3>${v.title}</h3><p>${v.description}</p><div class="note">Belum dipublikasikan</div></div></article>`
+ ).join("");
+ document.getElementById("playlistDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-open-playlist]").forEach(btn=>btn.addEventListener("click",()=>openPlaylist(btn.dataset.openPlaylist)));
+document.getElementById("backToPlaylists").addEventListener("click",()=>{
+ document.getElementById("playlistDetail").hidden=true;
+ document.getElementById("playlistChooser").hidden=false;
+ document.getElementById("playlistChooser").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.querySelectorAll('[data-page="video"]').forEach(link=>link.addEventListener("click",()=>{
+ document.getElementById("playlistDetail").hidden=true;
+ document.getElementById("playlistChooser").hidden=false;
+}));
+
+
+/* AUDIO ENGINE — backsound website/game dan efek interaksi tanpa file eksternal */
+const LKI_AUDIO=(()=>{
+ let ctx=null,master=null,musicGain=null,effectsGain=null,enabled=false,track="site",ticker=null,step=0;
+ const siteNotes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23,261.63,329.63,392.00,493.88,440.00,392.00,349.23,329.63];
+ const gameNotes=[392.00,493.88,587.33,493.88,440.00,587.33,659.25,587.33,392.00,493.88,659.25,783.99,659.25,587.33,493.88,440.00];
+ function init(){
+  if(ctx)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return false;
+  ctx=new AC();master=ctx.createGain();musicGain=ctx.createGain();effectsGain=ctx.createGain();
+  master.gain.value=.92;musicGain.gain.value=.62;effectsGain.gain.value=.96;
+  musicGain.connect(master);effectsGain.connect(master);master.connect(ctx.destination);
+  return true;
+ }
+ function tone(freq,duration=.18,wave="sine",volume=.15,when=0,destination=effectsGain){
+  if(!ctx||!destination)return;
+  const now=ctx.currentTime+when,osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type=wave;osc.frequency.setValueAtTime(freq,now);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),now+.018);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  osc.connect(gain);gain.connect(destination);osc.start(now);osc.stop(now+duration+.03);
+ }
+ function chord(root){
+  if(!ctx||!musicGain)return;
+  tone(root,.62,"sine",.14,0,musicGain);
+  tone(root*1.25,.48,"triangle",.075,.02,musicGain);
+  tone(root*1.5,.42,"sine",.065,.04,musicGain);
+ }
+ function musicTick(){
+  if(!enabled||!ctx||ctx.state!=="running")return;
+  const notes=track==="game"?gameNotes:siteNotes;
+  const n=notes[step%notes.length];
+  tone(n,.30,track==="game"?"triangle":"sine",track==="game"?.16:.12,0,musicGain);
+  if(step%4===0)chord(track==="game"?[130.81,146.83,164.81,174.61][Math.floor(step/4)%4]:[130.81,146.83,116.54,130.81][Math.floor(step/4)%4]);
+  if(track==="game"&&step%2===0)tone(n/2,.22,"sine",.065,0,musicGain);
+  step++;
+ }
+ function startMusic(){
+  if(!enabled||!ctx)return;
+  if(ticker)clearInterval(ticker);
+  step=0;musicTick();ticker=setInterval(musicTick,track==="game"?310:430);
+ }
+ async function activate(){
+  if(!init())return false;
+  enabled=true;
+  musicGain.gain.setTargetAtTime(.62,ctx.currentTime,.08);
+  try{await ctx.resume();}catch(e){enabled=false;return false;}
+  startMusic();updateButton();return true;
+ }
+ function stop(){
+  enabled=false;if(ticker){clearInterval(ticker);ticker=null;}
+  if(musicGain&&ctx)musicGain.gain.setTargetAtTime(.0001,ctx.currentTime,.08);
+  updateButton();
+ }
+ function setTrack(next){
+  const desired=next==="game"?"game":"site";
+  if(track===desired)return;
+  track=desired;
+  if(enabled&&ctx){musicGain.gain.setTargetAtTime(.62,ctx.currentTime,.12);startMusic();}
+ }
+ function updateButton(){
+  const b=document.getElementById("audioToggle"),label=document.getElementById("audioLabel"),icon=document.getElementById("audioIcon");
+  if(!b)return;
+  b.setAttribute("aria-pressed",enabled?"true":"false");
+  b.setAttribute("aria-label",enabled?"Matikan backsound dan efek suara":"Aktifkan backsound dan efek suara");
+  if(label)label.textContent=enabled?"Suara Aktif":"Aktifkan Suara";
+  if(icon)icon.textContent=enabled?"♫":"♪";
+ }
+ function effect(kind="click"){
+  if(!enabled||!ctx||ctx.state!=="running")return;
+  if(kind==="correct"){tone(523,.14,"sine",.20);tone(659,.16,"sine",.20,.11);tone(784,.23,"sine",.22,.23);}
+  else if(kind==="wrong"){tone(220,.2,"triangle",.20);tone(165,.25,"triangle",.18,.13);}
+  else if(kind==="match"){tone(440,.1,"sine",.16);tone(554,.12,"sine",.17,.09);tone(659,.17,"sine",.17,.18);}
+  else if(kind==="clue"){tone(660,.08,"sine",.15);tone(880,.16,"sine",.15,.08);}
+  else if(kind==="finish"){[523,659,784,1046].forEach((n,i)=>tone(n,.3,"sine",.19,i*.12));}
+  else if(kind==="start"){tone(392,.12,"triangle",.18);tone(587,.18,"triangle",.20,.12);}
+  else{tone(track==="game"?520:420,.055,"sine",.045);}
+ }
+ function toggle(){if(enabled){stop();return;}activate();}
+ document.addEventListener("click",e=>{
+  const b=e.target.closest("button, [data-page], .playlist-choice, .material-card");
+  if(!b||b.id==="audioToggle")return;
+  if(enabled)effect("click");
+ },true);
+ const toggleButton=document.getElementById("audioToggle");
+ if(toggleButton)toggleButton.addEventListener("click",toggle);
+ 
+ const settings=document.getElementById("audioSettings");
+ const settingsToggle=document.getElementById("audioSettingsToggle");if(settingsToggle)settingsToggle.addEventListener("click",()=>{if(settings)settings.hidden=!settings.hidden;});
+ const toggleEl=document.getElementById("audioToggle");
+ if(toggleEl){toggleEl.addEventListener("contextmenu",e=>{e.preventDefault();if(settings)settings.hidden=!settings.hidden;});}
+ document.addEventListener("click",e=>{if(settings&&!e.target.closest("#audioSettings")&&!e.target.closest("#audioToggle"))settings.hidden=true;});
+ const musicSlider=document.getElementById("musicVolume"),effectSlider=document.getElementById("effectVolume");
+ function setVolumes(music,effects){if(!init())return;musicGain.gain.setTargetAtTime(Math.max(0,Math.min(1,music/100))*.68,ctx.currentTime,.06);effectsGain.gain.setTargetAtTime(Math.max(0,Math.min(1,effects/100)),ctx.currentTime,.06);}
+ if(musicSlider&&effectSlider){musicSlider.addEventListener("input",()=>setVolumes(Number(musicSlider.value),Number(effectSlider.value)));effectSlider.addEventListener("input",()=>setVolumes(Number(musicSlider.value),Number(effectSlider.value)));}
+ return {activate,stop,setTrack,effect,setVolumes,get enabled(){return enabled;}};
+})();
+
+/* SCIENCE MISSION — 10 ronde, 5 mini game, kesulitan acak */
+const missionTemplates=[
+ {id:"q1",type:"quick",topic:"KARHUTLA",title:"Kenali Kondisi Lahan",prompt:"Kondisi manakah yang membuat vegetasi lebih mudah terbakar?",options:["Kelembapan tinggi dan hujan terus-menerus","Bahan bakar vegetasi mengering saat periode tanpa hujan","Tanah selalu tergenang air","Tidak ada perubahan kelembapan"],answer:1,explain:"Vegetasi yang kering memiliki kadar air lebih rendah sehingga lebih mudah menyala. Namun, kebakaran tetap membutuhkan sumber penyalaan.",timer:20},
+ {id:"q2",type:"quick",topic:"INVASI SATWA",title:"Kenali Spesies Invasif",prompt:"Manakah contoh yang paling tepat menggambarkan spesies invasif?",options:["Spesies lokal yang hidup di habitat alaminya","Spesies asing yang menyebar dan menimbulkan dampak negatif","Semua hewan yang berukuran besar","Hewan yang hanya ditemukan di kebun binatang"],answer:1,explain:"Spesies asing disebut invasif ketika mampu menyebar dan menimbulkan dampak merugikan terhadap lingkungan, ekonomi, atau kesehatan.",timer:20},
+ {id:"m1",type:"match",topic:"FENOMENA IKLIM",title:"Pasangkan Istilah Iklim",instruction:"Cocokkan istilah di kiri dengan penjelasan yang tepat di kanan.",pairs:[["El Niño","Fase hangat ENSO dengan pemanasan anomali Pasifik tropis"],["La Niña","Fase dingin ENSO dengan pendinginan anomali Pasifik tropis"],["ENSO","Pola interaksi laut dan atmosfer di Pasifik tropis"]],explain:"El Niño dan La Niña merupakan fase ENSO. ENSO melibatkan interaksi laut dan atmosfer yang memengaruhi pola iklim."},
+ {id:"m2",type:"match",topic:"KEANEKARAGAMAN HAYATI",title:"Pasangkan Konsep Spesies",instruction:"Temukan pasangan istilah dan maknanya. Ketuk satu kartu kiri, lalu kartu kanan.",pairs:[["Spesies asli","Spesies yang secara alami berasal dari wilayah tersebut"],["Spesies introduksi","Spesies yang hadir di luar wilayah sebaran alaminya karena perpindahan"],["Spesies invasif","Spesies non-asli yang menyebar dan menimbulkan dampak negatif"]],explain:"Asal suatu spesies dan dampak penyebarannya adalah dua hal yang perlu dibedakan saat membahas spesies asli, introduksi, dan invasif."},
+ {id:"f1",type:"fact",topic:"KARHUTLA",title:"Fakta atau Mitos?",statement:"El Niño selalu menyalakan api secara langsung di hutan Indonesia.",answer:false,explain:"Mitos. El Niño dapat berkontribusi pada kondisi lebih kering di sebagian wilayah, tetapi tidak menyalakan api secara langsung. Kebakaran tetap memerlukan sumber penyalaan.",timer:15},
+ {id:"f2",type:"fact",topic:"INVASI SATWA",title:"Fakta atau Mitos?",statement:"Tidak semua spesies asing otomatis disebut spesies invasif.",answer:true,explain:"Fakta. Spesies asing baru disebut invasif ketika menyebar dan menimbulkan dampak negatif. Statusnya tidak ditentukan hanya dari asal spesies.",timer:15},
+ {id:"r1",type:"rescue",topic:"KESELAMATAN LINGKUNGAN",title:"Misi: Laporan Asap",scenario:"Kamu melihat asap tebal dari area lahan saat musim kering. Lokasinya cukup jauh dan kamu tidak memiliki perlengkapan pemadaman.",prompt:"Apa tindakan paling aman dan tepat?",options:["Mendekati titik api sendirian untuk memadamkannya","Merekam dari dekat sambil menerobos asap","Menjauh dari area berbahaya dan segera melaporkan lokasi kepada petugas berwenang","Membiarkannya karena api mungkin padam sendiri"],answer:2,explain:"Utamakan keselamatan. Jauhi asap dan titik api, lalu laporkan informasi lokasi kepada petugas berwenang. Jangan melakukan pemadaman tanpa pelatihan dan perlengkapan."},
+ {id:"r2",type:"rescue",topic:"PERLINDUNGAN EKOSISTEM",title:"Misi: Hewan Peliharaan",scenario:"Seseorang tidak sanggup lagi merawat hewan peliharaan dari spesies yang bukan asli daerahnya.",prompt:"Langkah yang paling bertanggung jawab adalah ...",options:["Melepaskannya ke sungai atau hutan terdekat","Menyerahkannya melalui jalur penanganan atau penyelamatan hewan yang sesuai, bukan melepasliarkan","Memindahkannya ke taman umum","Membiarkannya berkeliaran di luar rumah"],answer:1,explain:"Melepas hewan ke alam dapat memperkenalkan spesies ke habitat baru. Hubungi pihak penanganan satwa atau lembaga penyelamatan yang berwenang untuk pilihan yang aman."},
+ {id:"x1",type:"mystery",topic:"FENOMENA IKLIM",title:"Mystery Box: Petunjuk Samudra",clues:["Petunjuk 1: Peristiwa ini berkaitan dengan Samudra Pasifik tropis.","Petunjuk 2: Suhu permukaan laut di bagian tengah dan timur Pasifik mengalami pemanasan anomali.","Petunjuk 3: Perubahan ini dapat memengaruhi pola hujan di berbagai wilayah."],options:["La Niña","El Niño","Angin muson barat","Pasang surut"],answer:1,explain:"El Niño merupakan fase hangat ENSO yang ditandai pemanasan anomali suhu permukaan laut di Pasifik tengah dan timur."},
+ {id:"x2",type:"mystery",topic:"INVASI SATWA",title:"Mystery Box: Si Pendatang",clues:["Petunjuk 1: Organisme ini ditemukan di luar wilayah sebaran alaminya.","Petunjuk 2: Populasinya mampu berkembang dan menyebar di habitat baru.","Petunjuk 3: Kehadirannya menimbulkan dampak negatif bagi spesies atau ekosistem setempat."],options:["Spesies endemik","Spesies asli","Spesies invasif","Spesies domestik"],answer:2,explain:"Spesies invasif adalah spesies non-asli yang menyebar dan menimbulkan dampak negatif pada lingkungan atau aspek lain."}
+];
+let quizStarted=false;
+let mission={rounds:[],index:0,xp:0,correct:0,combo:0,bestCombo:0,locked:false,timer:null,timeLeft:0,firstPick:null,matched:[],mistakes:0,cluesOpened:0,history:[]};
+const difficultyLevels=[
+ {id:"easy",name:"MUDAH",xp:100},
+ {id:"medium",name:"SEDANG",xp:150},
+ {id:"hard",name:"SULIT",xp:200}
+];
+function missionShuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function missionEscape(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderQuizIntro(){
+ const shell=document.getElementById("quizShell");
+ const best=localStorage.getItem("lkiMissionBest")||"0";
+ shell.innerHTML=`<div class="mission-hero"><div class="mission-emblem">🧭</div><div class="mission-kicker">LAH KOK ISO? • SCIENCE GAME</div><h2 class="mission-title">SCIENCE<br>MISSION</h2><p class="mission-subtitle">Sains bukan cuma untuk dibaca. Masuki rangkaian tantangan rahasia, temukan kejutan di setiap misi, dan kumpulkan XP untuk membuktikan kemampuanmu!</p><div class="mission-feature-grid"><div class="mission-feature"><b>CHALLENGE MODE</b><span>Petualangan dan tantangan penuh kejutan</span></div><div class="mission-feature"><b>TOPIK CAMPURAN</b><span>Jelajahi dunia sains</span></div><div class="mission-feature"><b>XP & BADGE</b><span>Kumpulkan pencapaian</span></div></div><div class="mission-start-actions"><button class="mission-btn mission-btn-primary" id="startMission">▶ MULAI MISI</button><button class="mission-btn mission-btn-secondary" id="howMissionWorks">CARA BERMAIN</button></div><div class="mission-best">Rekor XP terbaik di perangkat ini: <strong>${best} XP</strong></div></div><div id="missionHow" hidden class="mission-feedback"><strong>Bagaimana cara bermain?</strong> Jalankan investigasi melalui berbagai bentuk tantangan yang dipilih secara acak. Kesulitan menyesuaikan performamu. Beberapa tantangan memberi kesempatan kedua dan petunjuk yang mengurangi XP. Jawaban benar menghasilkan XP, combo memberi bonus, dan setiap tantangan dilengkapi penjelasan sains.</div>`;
+ shell.querySelector("#startMission").addEventListener("click",startQuiz);
+ shell.querySelector("#howMissionWorks").addEventListener("click",()=>{const box=shell.querySelector("#missionHow");box.hidden=!box.hidden;});
+}
+function startQuiz(){
+ LKI_AUDIO.effect("start");
+ clearMissionTimer();
+ quizStarted=true;
+ mission={rounds:missionShuffle(missionTemplates).map(item=>({...item,difficulty:missionShuffle(difficultyLevels)[0]})),index:0,xp:0,correct:0,combo:0,bestCombo:0,locked:false,timer:null,timeLeft:0,firstPick:null,matched:[],mistakes:0,cluesOpened:0,history:[]};
+ renderMissionRound();
+}
+function clearMissionTimer(){if(mission.timer){clearInterval(mission.timer);mission.timer=null;}}
+function missionBaseXP(){return mission.rounds[mission.index].difficulty.xp;}
+function renderMissionHud(item){
+ return `<div class="mission-hud"><div class="mission-round-label">SCIENCE MISSION<strong>TANTANGAN AKTIF</strong></div><div class="mission-stat"><small>Total XP</small><b>${mission.xp}</b></div><div class="mission-stat"><small>Combo</small><b>×${mission.combo}</b></div></div><div class="mission-progress" role="progressbar" aria-label="Progress misi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(mission.index/mission.rounds.length*100)}"><span style="width:${mission.index/mission.rounds.length*100}%"></span></div>`;
+}
+function renderMissionRound(){
+ clearMissionTimer();
+ mission.locked=false;mission.firstPick=null;mission.matched=[];mission.mistakes=0;mission.cluesOpened=0;
+ const item=mission.rounds[mission.index],shell=document.getElementById("quizShell");
+ let body="";
+ if(item.type==="quick"||item.type==="rescue"){
+  body=`<div class="mission-card"><div class="mission-kicker">${item.title}</div>${item.scenario?`<p>${item.scenario}</p>`:""}<h2>${item.prompt}</h2><div class="mission-options">${item.options.map((option,i)=>`<button class="mission-option" data-mission-answer="${i}"><span class="opt-key">${String.fromCharCode(65+i)}</span>${option}</button>`).join("")}</div>${item.timer?`<div class="mission-timer"><span>⏱</span><div class="mission-timer-track"><span id="missionTimerBar" style="width:100%"></span></div><b id="missionTimerText">${item.timer}s</b></div>`:""}</div>`;
+ }else if(item.type==="fact"){
+  body=`<div class="mission-card"><div class="mission-kicker">${item.title}</div><h2>${item.statement}</h2><p>Pilih penilaianmu. Apakah pernyataan ini sesuai dengan pengetahuan sains?</p><div class="mission-options"><button class="mission-option" data-fact-answer="true"><span class="opt-key">✓</span>FAKTA</button><button class="mission-option" data-fact-answer="false"><span class="opt-key">✕</span>MITOS</button></div><div class="mission-timer"><span>⏱</span><div class="mission-timer-track"><span id="missionTimerBar" style="width:100%"></span></div><b id="missionTimerText">${item.timer}s</b></div></div>`;
+ }else if(item.type==="match"){
+  const terms=missionShuffle(item.pairs.map((p,i)=>({label:p[0],index:i})));
+  const defs=missionShuffle(item.pairs.map((p,i)=>({label:p[1],index:i})));
+  mission.matchTerms=terms;mission.matchDefs=defs;
+  body=`<div class="mission-card"><div class="mission-kicker">${item.title}</div><h2>${item.instruction}</h2><p>Pasangkan semua kartu untuk menyelesaikan ronde ini.</p><div class="match-board"><div class="match-column">${terms.map((c,i)=>`<button class="match-card" data-match-side="term" data-match-index="${c.index}">${missionEscape(c.label)}</button>`).join("")}</div><div class="match-column">${defs.map((c,i)=>`<button class="match-card" data-match-side="def" data-match-index="${c.index}">${missionEscape(c.label)}</button>`).join("")}</div></div><div class="match-hint" id="matchHint">Pilih satu istilah, lalu pilih pasangan definisinya.</div></div>`;
+ }else{
+  body=`<div class="mission-card"><div class="mission-kicker">${item.title}</div><h2>Identifikasi fenomena dari petunjuk yang tersedia.</h2><p>Setiap petunjuk akan mempersempit kemungkinan jawaban. Buka petunjuk secukupnya, lalu pilih jawabanmu.</p><div class="mystery-clues" id="mysteryClues">${item.clues.map((clue,i)=>`<div class="mystery-clue" id="mysteryClue${i}">🔒 Petunjuk ${i+1} masih terkunci</div>`).join("")}</div><div class="mystery-actions"><button class="mission-btn mission-btn-secondary" id="revealClue">Buka Petunjuk</button><span class="mission-muted" id="clueCount">0 / ${item.clues.length} terbuka</span></div><div id="mysteryAnswers" class="mission-options" hidden>${item.options.map((option,i)=>`<button class="mission-option" data-mystery-answer="${i}"><span class="opt-key">${String.fromCharCode(65+i)}</span>${option}</button>`).join("")}</div></div>`;
+ }
+ shell.innerHTML=`${renderMissionHud(item)}${body}<div id="missionFeedback"></div><div class="mission-footer-controls"><span class="mission-muted">Jawaban benar membangun XP dan combo.</span><button class="mission-btn mission-btn-primary" id="continueMission" hidden>${mission.index===9?"LIHAT HASIL":"RONDE BERIKUTNYA"} →</button></div>`;
+ if(item.type==="quick"||item.type==="rescue")shell.querySelectorAll("[data-mission-answer]").forEach(btn=>btn.addEventListener("click",()=>answerMissionChoice(Number(btn.dataset.missionAnswer))));
+ if(item.type==="fact")shell.querySelectorAll("[data-fact-answer]").forEach(btn=>btn.addEventListener("click",()=>answerFact(btn.dataset.factAnswer==="true")));
+ if(item.type==="match")shell.querySelectorAll("[data-match-side]").forEach(btn=>btn.addEventListener("click",()=>chooseMatch(btn.dataset.matchSide,Number(btn.dataset.matchIndex))));
+ if(item.type==="mystery"){
+  shell.querySelector("#revealClue").addEventListener("click",revealMysteryClue);
+  shell.querySelectorAll("[data-mystery-answer]").forEach(btn=>btn.addEventListener("click",()=>answerMystery(Number(btn.dataset.mysteryAnswer))));
+ }
+ shell.querySelector("#continueMission").addEventListener("click",()=>{if(!mission.locked)return;if(mission.index<9){mission.index++;renderMissionRound();}else renderMissionResult();});
+ if(item.timer)startMissionTimer(item.timer);
+}
+function startMissionTimer(seconds){
+ mission.timeLeft=seconds;
+ mission.timer=setInterval(()=>{
+  if(mission.locked){clearMissionTimer();return;}
+  mission.timeLeft--;
+  const bar=document.getElementById("missionTimerBar"),label=document.getElementById("missionTimerText");
+  if(bar)bar.style.width=Math.max(0,mission.timeLeft/seconds*100)+"%";
+  if(label)label.textContent=Math.max(0,mission.timeLeft)+"s";
+  if(mission.timeLeft<=0){
+   clearMissionTimer();
+   const item=mission.rounds[mission.index];
+   if(item.type==="fact")finishMissionRound(false,item.explain+" Waktu habis sebelum jawaban dipilih.");
+   else finishMissionRound(false,item.explain+" Waktu habis sebelum jawaban dipilih.");
+  }
+ },1000);
+}
+function answerMissionChoice(choice){
+ if(mission.locked)return;
+ const item=mission.rounds[mission.index],correct=choice===item.answer;
+ const buttons=document.querySelectorAll("[data-mission-answer]");
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.answer)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});
+ const bonus=correct&&item.timer?Math.round(Math.max(0,mission.timeLeft)/item.timer*50):0;
+ finishMissionRound(correct,item.explain,bonus);
+}
+function answerFact(value){
+ if(mission.locked)return;
+ const item=mission.rounds[mission.index],correct=value===item.answer;
+ document.querySelectorAll("[data-fact-answer]").forEach(btn=>{btn.disabled=true;if((btn.dataset.factAnswer==="true")===item.answer)btn.classList.add("correct");else if((btn.dataset.factAnswer==="true")===value)btn.classList.add("wrong");});
+ const bonus=correct?Math.round(Math.max(0,mission.timeLeft)/item.timer*30):0;
+ finishMissionRound(correct,item.explain,bonus);
+}
+function chooseMatch(side,index){
+ if(mission.locked)return;
+ const item=mission.rounds[mission.index];
+ if(mission.matched.includes(index))return;
+ if(!mission.firstPick){mission.firstPick={side,index};renderMatchSelection();return;}
+ if(mission.firstPick.side===side){mission.firstPick={side,index};renderMatchSelection();return;}
+ const first=mission.firstPick;mission.firstPick=null;
+ if(first.index===index){
+  mission.matched.push(index);
+  LKI_AUDIO.effect("match");
+  renderMatchSelection();
+  document.getElementById("matchHint").textContent="Pasangan cocok! "+mission.matched.length+" dari "+item.pairs.length+" sudah ditemukan.";
+  if(mission.matched.length===item.pairs.length){
+   const earned=Math.max(50,missionBaseXP()-mission.mistakes*20);
+   finishMissionRound(true,item.explain,0,earned);
+  }
+ }else{
+  mission.mistakes++;
+  LKI_AUDIO.effect("wrong");
+  renderMatchSelection();
+  document.getElementById("matchHint").textContent="Belum cocok. Coba perhatikan kembali hubungan istilah dan maknanya.";
+ }
+}
+function renderMatchSelection(){
+ document.querySelectorAll("[data-match-side]").forEach(btn=>{
+  const idx=Number(btn.dataset.matchIndex),side=btn.dataset.matchSide;
+  btn.classList.toggle("matched",mission.matched.includes(idx));
+  btn.classList.toggle("locked",mission.matched.includes(idx));
+  btn.classList.toggle("selected",!!mission.firstPick&&mission.firstPick.index===idx&&mission.firstPick.side===side);
+ });
+}
+function revealMysteryClue(){
+ if(mission.locked)return;
+ const item=mission.rounds[mission.index];
+ if(mission.cluesOpened>=item.clues.length)return;
+ const idx=mission.cluesOpened++;
+ LKI_AUDIO.effect("clue");
+ const clue=document.getElementById("mysteryClue"+idx);
+ clue.classList.add("revealed");clue.textContent="🔎 "+item.clues[idx];
+ document.getElementById("clueCount").textContent=mission.cluesOpened+" / "+item.clues.length+" terbuka";
+ if(mission.cluesOpened===item.clues.length)document.getElementById("revealClue").disabled=true;
+ document.getElementById("mysteryAnswers").hidden=false;
+}
+function answerMystery(choice){
+ if(mission.locked)return;
+ const item=mission.rounds[mission.index],correct=choice===item.answer;
+ document.querySelectorAll("[data-mystery-answer]").forEach((btn,i)=>{btn.disabled=true;if(i===item.answer)btn.classList.add("correct");else if(i===choice)btn.classList.add("wrong");});
+ const bonus=correct?Math.max(0,(item.clues.length-mission.cluesOpened)*30):0;
+ finishMissionRound(correct,item.explain,bonus);
+}
+function finishMissionRound(correct,explanation,bonus=0,customXP=null){
+ if(mission.locked)return;
+ LKI_AUDIO.effect(correct?"correct":"wrong");
+ mission.locked=true;clearMissionTimer();
+ const item=mission.rounds[mission.index];
+ let earned=0;
+ if(correct){
+  mission.correct++;mission.combo++;mission.bestCombo=Math.max(mission.bestCombo,mission.combo);
+  earned=customXP===null?missionBaseXP()+bonus:customXP;
+  if(mission.combo>0&&mission.combo%3===0)earned+=50;
+  mission.xp+=earned;
+ }else{mission.combo=0;}
+ mission.history.push({title:item.title||item.topic,type:item.type,correct,explanation,earned});
+ const fb=document.getElementById("missionFeedback");
+ fb.innerHTML=`<div class="mission-feedback ${correct?"good":"bad"}"><strong>${correct?"✓ Tantangan berhasil! +"+earned+" XP":"✕ Belum berhasil"}</strong>${missionEscape(explanation)}${!correct?" Kamu tetap bisa melanjutkan dan mempelajari penjelasannya.":""}</div>`;
+ document.getElementById("continueMission").hidden=false;
+ document.getElementById("continueMission").textContent=mission.index===9?"LIHAT HASIL":"RONDE BERIKUTNYA →";
+ document.querySelectorAll("#quizShell .mission-option").forEach(b=>b.disabled=true);
+}
+function renderMissionResult(){
+ LKI_AUDIO.effect("finish");
+ clearMissionTimer();
+ const accuracy=Math.round(mission.correct/mission.rounds.length*100);
+ const best=Number(localStorage.getItem("lkiMissionBest")||0);
+ if(mission.xp>best)localStorage.setItem("lkiMissionBest",String(mission.xp));
+ let badge=mission.correct===10?"🏆 SCIENCE MASTER":mission.correct>=8?"🧠 CRITICAL THINKER":mission.correct>=5?"🔍 SCIENCE EXPLORER":"🌱 SCIENCE ROOKIE";
+ const shell=document.getElementById("quizShell");
+ shell.innerHTML=`<div class="mission-result"><div class="mission-kicker">MISSION REPORT • SELESAI</div><div class="mission-emblem">🏁</div><h2 class="mission-title">MISI SELESAI!</h2><p class="mission-subtitle">Kamu sudah menyelesaikan seluruh tantangan Science Mission. Terus eksplorasi dan tambah pengetahuan sainsmu!</p><div class="mission-result-score">${mission.xp.toLocaleString("id-ID")} XP</div><div class="mission-muted">TOTAL PENGALAMAN</div><div class="mission-result-grid"><div class="mission-result-stat"><b>${mission.correct}</b><span>Tantangan berhasil</span></div><div class="mission-result-stat"><b>${accuracy}%</b><span>Akurasi</span></div><div class="mission-result-stat"><b>×${mission.bestCombo}</b><span>Combo terbaik</span></div></div><div class="mission-badge">${badge}</div><p class="mission-muted">Rekor XP perangkat ini: ${Math.max(best,mission.xp).toLocaleString("id-ID")} XP</p><div class="mission-start-actions"><button class="mission-btn mission-btn-primary" id="playMissionAgain">↻ MAIN LAGI</button><button class="mission-btn mission-btn-secondary" id="missionToMaterials">PELAJARI MATERI</button></div><div class="mission-review"><h3>RINGKASAN PEMBELAJARAN</h3>${mission.history.map((h,i)=>`<div class="mission-review-item"><b>${i+1}. ${h.correct?"✓":"✕"} ${missionEscape(h.title)} • ${h.earned} XP</b>${missionEscape(h.explanation)}</div>`).join("")}</div></div>`;
+ shell.querySelector("#playMissionAgain").addEventListener("click",startQuiz);
+ shell.querySelector("#missionToMaterials").addEventListener("click",()=>{history.pushState({page:"materi"},"","#materi");showPage("materi")});
+}
+/* SCIENCE MISSION V2 — 10 mini-game, 8 tantangan adaptif, hint, retry, achievement */
+const extraMissionTemplates=[
+ {id:"s1",type:"spot",topic:"KARHUTLA",title:"Amati Perubahan Hutan",prompt:"Pilih kondisi yang menunjukkan tanda lingkungan lebih rentan terhadap kebakaran.",options:["Vegetasi hijau dan tanah lembap","Serasah kering menumpuk di bawah vegetasi","Hujan deras dan genangan air"],answer:1,hint:"Perhatikan bahan organik di permukaan tanah dan kadar airnya.",explain:"Serasah dan vegetasi yang mengering dapat menjadi bahan bakar. Kondisi kering meningkatkan kerentanan, tetapi tetap diperlukan sumber penyalaan."},
+ {id:"p1",type:"puzzle",topic:"FENOMENA IKLIM",title:"Susun Rantai Sebab-Akibat",prompt:"Susun alur sederhana yang menghubungkan periode kering dengan meningkatnya kerentanan kebakaran.",sequence:["Curah hujan berkurang dalam suatu periode","Vegetasi dan bahan organik mengering","Bahan bakar lebih mudah terbakar jika ada sumber api"],hint:"Mulai dari perubahan cuaca, lalu kondisi vegetasi, kemudian risiko kebakaran.",explain:"Periode kering dapat mengurangi kelembapan vegetasi. Bahan bakar yang kering lebih mudah terbakar ketika bertemu sumber penyalaan."},
+ {id:"e1",type:"ecosystem",topic:"INVASI SATWA",title:"Jaga Keseimbangan Ekosistem",prompt:"Spesies non-asli mulai berkembang dan menekan populasi spesies lokal. Pilih respons pengelolaan yang paling tepat.",options:["Melepas spesies lain secara sembarangan sebagai penyeimbang","Melakukan pemantauan dan pengendalian berdasarkan kajian ahli","Membiarkan penyebarannya tanpa pemantauan"],answer:1,hint:"Pengelolaan ekosistem perlu berbasis identifikasi, pemantauan, dan tindakan yang terencana.",explain:"Penanganan spesies invasif perlu didasarkan pada identifikasi, kajian risiko, pemantauan, serta metode pengendalian yang sesuai dan aman."},
+ {id:"h1",type:"hidden",topic:"KEANEKARAGAMAN HAYATI",title:"Temukan Jejak Pendatang",prompt:"Pilih objek yang menjadi petunjuk bahwa spesies dapat berpindah ke habitat baru melalui aktivitas manusia.",objects:["Perahu pengangkut barang","Awan di langit","Batu di tepi sungai","Sinar matahari"],answer:0,hint:"Pikirkan jalur perpindahan barang dan organisme antardaerah.",explain:"Perdagangan, transportasi, dan perpindahan barang dapat menjadi jalur tidak sengaja bagi organisme untuk masuk ke wilayah baru."},
+ {id:"d1",type:"detective",topic:"INVASI SATWA",title:"Detektif Ekosistem",prompt:"Kamu menemukan organisme yang bukan asli wilayah tersebut. Populasinya berkembang, menyebar, dan mengganggu spesies lokal. Kesimpulan paling tepat adalah ...",options:["Pasti spesies endemik","Kemungkinan merupakan spesies invasif","Pasti tidak berdampak pada ekosistem"],answer:1,hint:"Gabungkan tiga bukti: bukan asli, menyebar, dan menimbulkan dampak negatif.",explain:"Ciri yang disebutkan sesuai dengan konsep spesies invasif. Penetapan status nyata tetap memerlukan identifikasi dan bukti ilmiah."}
+];
+missionTemplates.push(...extraMissionTemplates);
+const missionTypeOrder=["quick","match","fact","rescue","mystery","spot","puzzle","ecosystem","hidden","detective"];
+const originalStartQuiz=startQuiz;
+startQuiz=function(){
+ LKI_AUDIO.effect("start");clearMissionTimer();quizStarted=true;
+ const chosenTypes=missionShuffle(missionTypeOrder).slice(0,8);
+ const selected=chosenTypes.map(type=>{const pool=missionTemplates.filter(t=>t.type===type);return {...missionShuffle(pool)[0]};});
+ mission={rounds:selected,index:0,xp:0,correct:0,combo:0,bestCombo:0,locked:false,timer:null,timeLeft:0,firstPick:null,matched:[],mistakes:0,cluesOpened:0,history:[],hintUsed:false,retries:1,wrongAttempts:0,sequencePick:[],achievement:[]};
+ renderMissionRound();
+};
+const oldMissionHud=renderMissionHud;
+renderMissionHud=function(item){
+ const percent=Math.round(mission.index/mission.rounds.length*100);
+ return `<div class="mission-hud"><div class="mission-round-label">SCIENCE RESPONSE TEAM<strong>INVESTIGASI AKTIF</strong></div><div class="mission-stat"><small>Total XP</small><b>${mission.xp}</b></div><div class="mission-stat"><small>Combo</small><b>×${mission.combo}</b></div></div><div class="mission-progress" role="progressbar" aria-label="Progress misi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>`;
+};
+function currentDifficulty(){const recent=mission.history.slice(-2);if(recent.length===2&&recent.every(x=>x.correct))return "hard";if(recent.length===2&&recent.every(x=>!x.correct))return "easy";return mission.correct>=4?"hard":mission.correct>=2?"medium":"easy";}
+function renderMissionRound(){
+ clearMissionTimer();mission.locked=false;mission.firstPick=null;mission.matched=[];mission.mistakes=0;mission.cluesOpened=0;mission.hintUsed=false;mission.retries=1;mission.wrongAttempts=0;mission.sequencePick=[];
+ const item=mission.rounds[mission.index],shell=document.getElementById("quizShell");
+ const level=currentDifficulty();item.difficulty=difficultyLevels.find(d=>d.id===level)||difficultyLevels[0];
+ let body="";
+ const opts=(arr,attr)=>`<div class="mission-options">${arr.map((v,i)=>`<button class="mission-option" ${attr}="${i}"><span class="opt-key">${String.fromCharCode(65+i)}</span>${missionEscape(v)}</button>`).join("")}</div>`;
+ if(["quick","rescue"].includes(item.type))body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div>${item.scenario?`<p>${missionEscape(item.scenario)}</p>`:""}<h2>${missionEscape(item.prompt)}</h2>${opts(item.options,"data-mission-answer")}${item.timer?`<div class="mission-timer"><span>⏱</span><div class="mission-timer-track"><span id="missionTimerBar" style="width:100%"></span></div><b id="missionTimerText">${item.timer}s</b></div>`:""}</div>`;
+ else if(item.type==="fact")body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><h2>${missionEscape(item.statement)}</h2><p>Apakah pernyataan ini sesuai dengan pengetahuan sains?</p><div class="mission-options"><button class="mission-option" data-fact-answer="true">✓ FAKTA</button><button class="mission-option" data-fact-answer="false">✕ MITOS</button></div><div class="mission-timer"><span>⏱</span><div class="mission-timer-track"><span id="missionTimerBar" style="width:100%"></span></div><b id="missionTimerText">${item.timer}s</b></div></div>`;
+ else if(item.type==="match"){const left=item.pairs.map(p=>p[0]),right=missionShuffle(item.pairs.map(p=>p[1]));body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><h2>${missionEscape(item.instruction)}</h2><div class="match-board"><div class="match-column">${left.map((v,i)=>`<button class="match-card" data-match-side="left" data-match-index="${i}">${missionEscape(v)}</button>`).join("")}</div><div class="match-column">${right.map((v,i)=>`<button class="match-card" data-match-side="right" data-match-index="${item.pairs.findIndex(p=>p[1]===v)}">${missionEscape(v)}</button>`).join("")}</div></div><div class="match-hint" id="matchHint">Pilih istilah lalu pilih definisi yang sesuai.</div></div>`;}
+ else if(item.type==="mystery")body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><h2>Identifikasi fenomena dari petunjuk yang tersedia.</h2><div class="mystery-clues" id="mysteryClues">${item.clues.map((c,i)=>`<div class="mystery-clue" id="mysteryClue${i}">🔒 Petunjuk ${i+1} masih terkunci</div>`).join("")}</div><button class="mission-btn mission-btn-secondary" id="revealClue">Buka Petunjuk</button><span class="mission-muted" id="clueCount">0 / ${item.clues.length} terbuka</span><div id="mysteryAnswers" class="mission-options" hidden>${item.options.map((v,i)=>`<button class="mission-option" data-mystery-answer="${i}"><span class="opt-key">${String.fromCharCode(65+i)}</span>${missionEscape(v)}</button>`).join("")}</div></div>`;
+ else if(item.type==="spot")body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><h2>${missionEscape(item.prompt)}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0"><div style="padding:16px;border-radius:12px;background:linear-gradient(#164a59,#0d2c42);text-align:center"><div style="font-size:38px">🌳🌿🌳</div><b>AREA A</b><small style="display:block;color:#a8c6d6">Vegetasi dan tanah</small></div><div style="padding:16px;border-radius:12px;background:linear-gradient(#164a59,#0d2c42);text-align:center"><div style="font-size:38px">🌳🍂🌳</div><b>AREA B</b><small style="display:block;color:#a8c6d6">Vegetasi dan tanah</small></div></div>${opts(item.options,"data-game-choice")}</div>`;
+ else if(item.type==="puzzle")body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><h2>${missionEscape(item.prompt)}</h2><p>Ketuk kartu sesuai urutan yang menurutmu benar.</p><div id="puzzleChoices" class="mission-options">${missionShuffle(item.sequence.map((v,i)=>({v,original:item.sequence.indexOf(v)}))).map((x,i)=>`<button class="mission-option" data-puzzle="${x.original}">${missionEscape(x.v)}</button>`).join("")}</div><p id="puzzleStatus" class="mission-muted">Urutan pilihan: belum ada</p><button id="checkPuzzle" class="mission-btn mission-btn-primary">PERIKSA URUTAN</button></div>`;
+ else if(item.type==="ecosystem")body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><div style="font-size:40px;text-align:center;margin:8px">🌿 🐦 🦋 🌱</div><h2>${missionEscape(item.prompt)}</h2>${opts(item.options,"data-game-choice")}</div>`;
+ else if(item.type==="hidden")body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><h2>${missionEscape(item.prompt)}</h2><div style="padding:20px;border-radius:15px;background:linear-gradient(145deg,#164d49,#0b293e);text-align:center;font-size:40px;margin:14px 0">🌴 🌳 🐦 🌿 🛶 🌱</div>${opts(item.objects,"data-game-choice")}</div>`;
+ else if(item.type==="detective")body=`<div class="mission-card"><div class="mission-meta"><span class="mission-type">${missionEscape(item.topic)}</span><span class="mission-difficulty ${level}">${item.difficulty.name}</span></div><div class="mission-kicker">${missionEscape(item.title)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><span class="tag">🔎 BUKTI A: Asal non-lokal</span><span class="tag">📈 BUKTI B: Populasi menyebar</span><span class="tag">⚠️ BUKTI C: Dampak negatif</span></div><h2>${missionEscape(item.prompt)}</h2>${opts(item.options,"data-game-choice")}</div>`;
+ const hintButton=item.hint?`<button class="mission-btn mission-btn-secondary" id="useMissionHint">💡 Gunakan Petunjuk (−25% XP)</button>`:"";
+ shell.innerHTML=`${renderMissionHud(item)}${body}<div class="mission-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${hintButton}</div><div id="missionFeedback"></div><div class="mission-footer-controls"><span class="mission-muted">Amati, analisis, dan temukan jawabannya.</span><button class="mission-btn mission-btn-primary" id="continueMission" hidden>LANJUTKAN MISI →</button></div>`;
+ shell.querySelectorAll("[data-mission-answer]").forEach(b=>b.addEventListener("click",()=>answerMissionChoice(Number(b.dataset.missionAnswer))));
+ shell.querySelectorAll("[data-fact-answer]").forEach(b=>b.addEventListener("click",()=>answerFact(b.dataset.factAnswer==="true")));
+ shell.querySelectorAll("[data-match-side]").forEach(b=>b.addEventListener("click",()=>chooseMatch(b.dataset.matchSide,Number(b.dataset.matchIndex))));
+ shell.querySelectorAll("[data-mystery-answer]").forEach(b=>b.addEventListener("click",()=>answerMystery(Number(b.dataset.mysteryAnswer))));
+ shell.querySelectorAll("[data-game-choice]").forEach(b=>b.addEventListener("click",()=>answerGeneric(Number(b.dataset.gameChoice))));
+ shell.querySelectorAll("[data-puzzle]").forEach(b=>b.addEventListener("click",()=>{if(mission.locked||b.disabled)return;mission.sequencePick.push(Number(b.dataset.puzzle));b.disabled=true;document.getElementById("puzzleStatus").textContent="Urutan pilihan: "+mission.sequencePick.map(i=>i+1).join(" → ");}));
+ const check=shell.querySelector("#checkPuzzle");if(check)check.addEventListener("click",()=>answerGeneric(mission.sequencePick.every((v,i)=>v===i)?0:1));
+ const reveal=shell.querySelector("#revealClue");if(reveal)reveal.addEventListener("click",revealMysteryClue);
+ const hint=shell.querySelector("#useMissionHint");if(hint)hint.addEventListener("click",useMissionHint);
+ shell.querySelector("#continueMission").addEventListener("click",()=>{if(!mission.locked)return;if(mission.index<mission.rounds.length-1){mission.index++;renderMissionRound();}else renderMissionResult();});
+ if(item.timer)startMissionTimer(item.timer);
+}
+function useMissionHint(){if(mission.locked||mission.hintUsed)return;const item=mission.rounds[mission.index];mission.hintUsed=true;mission.hintPenalty=Math.ceil(missionBaseXP()*.25);const fb=document.getElementById("missionFeedback");fb.innerHTML=`<div class="mission-feedback"><strong>💡 PETUNJUK</strong>${missionEscape(item.hint||"Perhatikan kembali informasi penting pada tantangan.")}<br><small>Jika berhasil, XP dasar dikurangi ${mission.hintPenalty} XP.</small></div>`;const b=document.getElementById("useMissionHint");if(b)b.disabled=true;LKI_AUDIO.effect("clue");}
+function answerMissionChoice(choice){if(mission.locked)return;const item=mission.rounds[mission.index];const correct=choice===item.answer;const buttons=document.querySelectorAll("[data-mission-answer]");buttons.forEach((b,i)=>{if(i===choice)b.classList.add(correct?"correct":"wrong");});if(!correct&&item.type==="quick"&&mission.retries>0){mission.retries--;mission.wrongAttempts++;LKI_AUDIO.effect("wrong");const fb=document.getElementById("missionFeedback");fb.innerHTML='<div class="mission-feedback bad"><strong>Belum tepat — kesempatan kedua!</strong>Coba pikirkan kembali kondisi yang paling mendukung.</div>';return;}const bonus=correct&&item.timer?Math.round(Math.max(0,mission.timeLeft)/item.timer*50):0;finishMissionRound(correct,item.explain,bonus);}
+function answerGeneric(choice){if(mission.locked)return;const item=mission.rounds[mission.index];let correct=false;if(item.type==="puzzle")correct=mission.sequencePick.length===item.sequence.length&&mission.sequencePick.every((v,i)=>v===i);else correct=choice===item.answer;const retryTypes=["quick","spot","hidden","detective"];if(!correct&&retryTypes.includes(item.type)&&mission.retries>0){mission.retries--;mission.wrongAttempts++;LKI_AUDIO.effect("wrong");const fb=document.getElementById("missionFeedback");fb.innerHTML='<div class="mission-feedback bad"><strong>Belum tepat — kesempatan kedua!</strong>Coba amati kembali petunjuk dan pilihan yang tersedia.</div>';return;}finishMissionRound(correct,item.explain,0);}
+const oldFinishMissionRound=finishMissionRound;
+finishMissionRound=function(correct,explanation,bonus=0,customXP=null){if(mission.locked)return;const item=mission.rounds[mission.index];if(correct&&mission.hintUsed)bonus-=mission.hintPenalty||Math.ceil(missionBaseXP()*.25);oldFinishMissionRound(correct,explanation,bonus,customXP);if(mission.locked){const next=document.getElementById("continueMission");if(next)next.textContent=mission.index===mission.rounds.length-1?"LIHAT LAPORAN MISI →":"LANJUTKAN MISI →";}};
+function renderMissionResult(){
+ LKI_AUDIO.effect("finish");clearMissionTimer();const accuracy=Math.round(mission.correct/mission.rounds.length*100);const previous=Number(localStorage.getItem("lkiMissionBest")||0);const totalXP=Number(localStorage.getItem("lkiMissionTotalXP")||0)+mission.xp;localStorage.setItem("lkiMissionTotalXP",String(totalXP));if(mission.xp>previous)localStorage.setItem("lkiMissionBest",String(mission.xp));
+ const badge=accuracy>=90?"🏆 SCIENCE MASTER":accuracy>=70?"🧠 CRITICAL THINKER":accuracy>=45?"🔍 SCIENCE EXPLORER":"🌱 SCIENCE ROOKIE";let achievements=JSON.parse(localStorage.getItem("lkiMissionAchievements")||"[]");const earned=[];if(mission.bestCombo>=3&&!achievements.includes("Combo Starter")){earned.push("Combo Starter");achievements.push("Combo Starter");}if(accuracy===100&&!achievements.includes("Perfect Investigator")){earned.push("Perfect Investigator");achievements.push("Perfect Investigator");}if(mission.xp>=1000&&!achievements.includes("XP Hunter")){earned.push("XP Hunter");achievements.push("XP Hunter");}localStorage.setItem("lkiMissionAchievements",JSON.stringify(achievements));
+ const shell=document.getElementById("quizShell");shell.innerHTML=`<div class="mission-result"><div class="mission-kicker">SCIENCE RESPONSE TEAM • LAPORAN MISI</div><div class="mission-emblem">🏁</div><h2 class="mission-title">MISI SELESAI!</h2><p class="mission-subtitle">Investigasi selesai. Setiap tantangan adalah kesempatan untuk memahami sains lebih dalam.</p><div class="mission-result-score">${mission.xp.toLocaleString("id-ID")} XP</div><div class="mission-muted">XP SESI INI</div><div class="mission-result-grid"><div class="mission-result-stat"><b>${mission.correct}/${mission.rounds.length}</b><span>Tantangan berhasil</span></div><div class="mission-result-stat"><b>${accuracy}%</b><span>Akurasi</span></div><div class="mission-result-stat"><b>×${mission.bestCombo}</b><span>Combo terbaik</span></div></div><div class="mission-badge">${badge}</div><p class="mission-muted">Total XP tersimpan: ${totalXP.toLocaleString("id-ID")} • Rekor sesi: ${Math.max(previous,mission.xp).toLocaleString("id-ID")} XP</p><div class="mission-feedback"><strong>🏅 Pencapaian baru</strong>${earned.length?earned.map(missionEscape).join(" • "):"Terus bermain untuk membuka achievement baru."}<br>Achievement tersimpan: ${achievements.length}</div><div class="mission-start-actions"><button class="mission-btn mission-btn-primary" id="playMissionAgain">↻ JELAJAHI LAGI</button><button class="mission-btn mission-btn-secondary" id="missionToMaterials">PELAJARI MATERI</button></div><div class="mission-review"><h3>RINGKASAN PEMBELAJARAN</h3>${mission.history.map((h,i)=>`<div class="mission-review-item"><b>${i+1}. ${h.correct?"✓":"✕"} ${missionEscape(h.title)} • ${h.earned} XP</b>${missionEscape(h.explanation)}</div>`).join("")}</div></div>`;
+ shell.querySelector("#playMissionAgain").addEventListener("click",startQuiz);shell.querySelector("#missionToMaterials").addEventListener("click",()=>{history.pushState({page:"materi"},"","#materi");showPage("materi")});
+}
+/* Tombol pengaturan volume dapat dibuka dengan tekan lama/klik kanan pada tombol suara. */
+renderQuizIntro();
+if(location.hash)showPage(location.hash.slice(1));
+
+
+/* ============================================================
+   SCIENCE MISSION V5 — genuine 10 distinct interaction types
+   Replaces the earlier placeholder renderers without changing
+   the rest of the LAH KOK ISO? website.
+   ============================================================ */
+const M5_BANK = [
+ {type:"quick",topic:"KARHUTLA",title:"Tantangan Cepat: Bahan Bakar Api",prompt:"Mengapa serasah daun yang kering meningkatkan kerentanan kebakaran?",options:["Karena kadar airnya rendah sehingga lebih mudah terbakar","Karena serasah menghasilkan oksigen sendiri","Karena daun kering selalu menyala tanpa sumber api","Karena serasah menghilangkan panas dari tanah"],answer:0,timer:18,hint:"Perhatikan hubungan antara kadar air bahan organik dan kemudahan bahan tersebut terbakar.",explain:"Serasah kering memiliki kelembapan lebih rendah dan dapat menjadi bahan bakar. Namun, kebakaran tetap memerlukan sumber penyalaan."},
+ {type:"match",topic:"FENOMENA IKLIM",title:"Science Match: Istilah ENSO",instruction:"Pasangkan istilah dengan karakteristiknya.",pairs:[["El Niño","Pemanasan anomali suhu permukaan laut di Pasifik tengah dan timur"],["La Niña","Pendinginan anomali suhu permukaan laut di Pasifik tengah dan timur"],["ENSO","Interaksi laut dan atmosfer di kawasan Pasifik tropis"]],hint:"Ingat bahwa El Niño dan La Niña merupakan fase berbeda dalam satu pola iklim yang lebih luas.",explain:"El Niño dan La Niña adalah fase hangat dan dingin ENSO. ENSO merupakan interaksi laut-atmosfer di Pasifik tropis yang memengaruhi pola iklim."},
+ {type:"fact",topic:"SPESIES INVASIF",title:"Fact or Myth: Spesies Asing",statement:"Semua spesies yang berasal dari luar suatu wilayah otomatis termasuk spesies invasif.",answer:false,timer:15,hint:"Bedakan asal spesies dari dampak yang ditimbulkan setelah spesies tersebut berada di wilayah baru.",explain:"Tidak semua spesies asing bersifat invasif. Istilah invasif digunakan ketika spesies non-asli mampu menyebar dan menimbulkan dampak negatif."},
+ {type:"rescue",topic:"KESELAMATAN LINGKUNGAN",title:"Mission Rescue: Laporan Asap",scenario:"Kamu melihat asap tebal dari area lahan saat musim kering. Lokasinya berbahaya dan kamu tidak memiliki perlengkapan pemadaman.",prompt:"Tindakan apa yang paling aman dan bertanggung jawab?",options:["Mendekati titik api sendirian untuk memeriksa","Menjauh dari area berbahaya dan melaporkan lokasi kepada petugas","Menerobos asap agar bisa merekam lebih dekat","Membiarkannya tanpa memberi tahu siapa pun"],answer:1,hint:"Utamakan keselamatan diri dan serahkan penanganan kebakaran kepada petugas terlatih.",explain:"Jauhi titik api dan asap, lalu laporkan lokasi kepada petugas berwenang. Jangan melakukan pemadaman tanpa pelatihan dan perlengkapan."},
+ {type:"mystery",topic:"FENOMENA IKLIM",title:"Mystery Box: Samudra Memberi Petunjuk",clues:["Fenomena ini berkaitan dengan Pasifik tropis.","Suhu permukaan laut di bagian tengah dan timur Pasifik mengalami pemanasan anomali.","Perubahan ini dapat memengaruhi pola hujan di sejumlah wilayah."],options:["La Niña","El Niño","Angin muson","Pasang surut"],answer:1,hint:"Perhatikan arah perubahan suhu permukaan laut yang disebutkan dalam petunjuk.",explain:"El Niño merupakan fase hangat ENSO yang ditandai pemanasan anomali suhu permukaan laut di Pasifik tengah dan timur."},
+ {type:"spot",topic:"KARHUTLA",title:"Spot the Difference: Kondisi Lahan",prompt:"Bandingkan dua area hutan. Temukan dua perubahan yang menunjukkan kondisi lebih kering pada Area B.",targetCount:2,targets:["soil","leaves"],hint:"Perhatikan permukaan tanah dan kondisi daun di sekitar pohon.",explain:"Tanah dan serasah yang lebih kering menunjukkan kelembapan yang menurun. Kondisi ini meningkatkan kerentanan bahan organik untuk terbakar jika ada sumber api."},
+ {type:"puzzle",topic:"PROSES KARHUTLA",title:"Puzzle Mission: Rantai Sebab-Akibat",prompt:"Susun proses berikut dari perubahan awal hingga meningkatnya kerentanan kebakaran.",sequence:["Curah hujan berkurang selama suatu periode","Kelembapan tanah dan vegetasi menurun","Bahan organik mengering dan menjadi lebih mudah terbakar"],hint:"Mulai dari perubahan cuaca, lanjutkan ke kondisi lahan, lalu dampaknya terhadap bahan bakar.",explain:"Periode kering dapat menurunkan kelembapan tanah dan vegetasi. Bahan organik yang mengering lebih mudah terbakar ketika terdapat sumber penyalaan."},
+ {type:"ecosystem",topic:"KESEIMBANGAN EKOSISTEM",title:"Ecosystem Simulator: Lindungi Habitat",prompt:"Spesies non-asli mulai menyebar dan menekan spesies lokal. Pilih tindakan pengelolaan, lalu amati perubahan kondisi ekosistem.",hint:"Pengelolaan yang baik memerlukan identifikasi, pemantauan, dan pengendalian yang terencana berdasarkan kajian.",actions:[
+   {label:"Pemantauan dan pengendalian berbasis kajian ahli",biodiversity:18,native:16,spread:-24,good:true,detail:"Pemantauan membantu mengenali persebaran, sedangkan pengendalian terencana dapat menekan dampak tanpa menambah gangguan baru."},
+   {label:"Melepas predator lain tanpa kajian",biodiversity:-18,native:-12,spread:10,good:false,detail:"Melepas organisme lain tanpa kajian dapat menimbulkan masalah baru dan mengganggu spesies lokal."},
+   {label:"Membiarkan penyebaran tanpa pemantauan",biodiversity:-14,native:-18,spread:22,good:false,detail:"Tanpa pemantauan, penyebaran dan dampak terhadap spesies lokal dapat semakin sulit dikendalikan."}
+ ],explain:"Pengelolaan spesies invasif harus berdasarkan identifikasi, kajian risiko, pemantauan, dan metode pengendalian yang sesuai."},
+ {type:"hidden",topic:"JALUR INTRODUKSI",title:"Hidden Object: Cari Jalur Pendatang",prompt:"Temukan objek yang dapat menjadi jalur perpindahan organisme ke habitat baru.",target:"boat",hint:"Pikirkan sarana yang memindahkan barang atau manusia antardaerah.",explain:"Transportasi dan perdagangan dapat memindahkan organisme secara sengaja maupun tidak sengaja ke wilayah baru."},
+ {type:"detective",topic:"INVASI SPESIES",title:"Detective Mission: Kasus Pendatang",prompt:"Kumpulkan seluruh bukti sebelum menentukan kesimpulan investigasi.",evidence:[
+   "Bukti A — Organisme ini tidak berasal dari wilayah tempat ia ditemukan.",
+   "Bukti B — Populasinya mampu berkembang dan menyebar di habitat baru.",
+   "Bukti C — Keberadaannya menekan spesies lokal dan mengubah keseimbangan ekosistem."
+ ],options:["Spesies endemik yang hanya hidup di wilayah itu","Spesies invasif yang menyebar dan menimbulkan dampak negatif","Spesies asli yang populasinya stabil"],answer:1,hint:"Gabungkan asal organisme, kemampuan menyebar, dan dampak ekologisnya.",explain:"Gabungan bukti menunjukkan karakteristik spesies invasif. Penetapan status suatu spesies di dunia nyata tetap memerlukan identifikasi dan bukti ilmiah."}
+];
+
+function m5SvgScene(variant,interactive=false){
+ const dry=variant==="dry";
+ const leaves=dry?"#b67b36":"#4db879",ground=dry?"#8c674b":"#426e56",sky="#a8dce5";
+ return `<svg viewBox="0 0 320 190" role="img" aria-label="Ilustrasi area hutan" xmlns="http://www.w3.org/2000/svg">
+ <rect width="320" height="190" rx="10" fill="${sky}"/><circle cx="265" cy="34" r="17" fill="#ffe08a"/>
+ <path d="M0 125 Q65 103 120 127 T230 120 T320 126 V190 H0Z" fill="${ground}"/>
+ <path d="M0 145 Q70 130 150 150 T320 145 V190 H0Z" fill="${dry?"#b38a5e":"#5b805d"}"/>
+ <g stroke="#61452f" stroke-width="9" stroke-linecap="round"><path d="M70 130 L76 65 M76 82 L47 56 M76 91 L103 61"/><path d="M240 130 L242 56 M242 82 L216 58 M242 90 L268 60"/></g>
+ <g fill="${leaves}"><circle cx="57" cy="56" r="30"/><circle cx="91" cy="53" r="28"/><circle cx="232" cy="50" r="32"/><circle cx="267" cy="55" r="27"/></g>
+ ${dry?'<path d="M0 155 Q40 140 80 158 T160 157 T240 160 T320 153" stroke="#d2a05e" stroke-width="8" fill="none"/>':'<path d="M0 159 Q40 151 80 161 T160 159 T240 162 T320 157" stroke="#67b7a0" stroke-width="5" fill="none"/>'}
+ <g fill="${dry?"#b87c37":"#70c887"}"><ellipse cx="145" cy="151" rx="17" ry="5" transform="rotate(-20 145 151)"/><ellipse cx="180" cy="164" rx="18" ry="5" transform="rotate(18 180 164)"/></g>
+ ${interactive?`<g class="m5-spothot" data-spot="soil"><circle class="m5-hotspot" cx="160" cy="157" r="24"/></g><g class="m5-spothot" data-spot="leaves"><circle class="m5-hotspot" cx="90" cy="53" r="27"/></g><g class="m5-spothot" data-spot="smoke"><circle class="m5-hotspot" cx="202" cy="28" r="25"/></g>`:""}
+ ${dry?'<g fill="#c5d1d4" opacity=".7"><path d="M180 30 q-10 -18 5 -22 q18 2 12 20 q18 -13 26 2 q-5 16 -24 11z"/></g>':''}
+ </svg>`;
+}
+function m5HiddenScene(){
+ return `<svg viewBox="0 0 340 210" role="img" aria-label="Ilustrasi hutan dengan objek tersembunyi" xmlns="http://www.w3.org/2000/svg">
+ <rect width="340" height="210" rx="12" fill="#9dd7d7"/><path d="M0 130 Q90 95 180 135 T340 120 V210 H0Z" fill="#39745a"/>
+ <path d="M0 160 Q100 135 190 165 T340 150 V210 H0Z" fill="#24523f"/>
+ <g stroke="#654b34" stroke-width="13"><path d="M45 150 V48 M112 145 V35 M275 145 V43"/></g>
+ <g fill="#2f965e"><circle cx="42" cy="48" r="35"/><circle cx="112" cy="39" r="39"/><circle cx="275" cy="45" r="42"/><circle cx="235" cy="78" r="30"/></g>
+ <path d="M0 183 Q75 167 145 184 T340 180" fill="none" stroke="#8acb9a" stroke-width="5"/>
+ <g fill="#e8d8a8"><path d="M185 156 l30 -13 29 13 -8 17 h-44z"/><path d="M198 143 l8 -13 h20 l9 13z"/></g>
+ <g fill="#f3d16a"><circle cx="80" cy="120" r="7"/><circle cx="150" cy="85" r="6"/><circle cx="310" cy="135" r="7"/></g>
+ <g class="m5-hidden-hot" data-hidden="leaf"><circle class="m5-hotspot" cx="80" cy="120" r="23"/></g>
+ <g class="m5-hidden-hot" data-hidden="bird"><circle class="m5-hotspot" cx="150" cy="85" r="22"/></g>
+ <g class="m5-hidden-hot" data-hidden="boat"><circle class="m5-hotspot" cx="215" cy="155" r="34"/></g>
+ <g class="m5-hidden-hot" data-hidden="flower"><circle class="m5-hotspot" cx="310" cy="135" r="22"/></g>
+ </svg>`;
+}
+function m5Hud(item){
+ const pct=Math.round((mission.index/mission.rounds.length)*100);
+ return `<div class="mission-hud"><div class="mission-round-label">SCIENCE RESPONSE TEAM<strong>INVESTIGASI AKTIF</strong></div><div class="mission-stat"><small>Total XP</small><b>${mission.xp}</b></div><div class="mission-stat"><small>Combo</small><b>×${mission.combo}</b></div></div><div class="m5-progress"><span style="width:${pct}%"></span></div>`;
+}
+function m5Hint(item){
+ if(!item.hint||mission.locked||mission.hintUsed)return;
+ mission.hintUsed=true;mission.hintPenalty=Math.ceil(missionBaseXP()*.25);
+ const el=document.getElementById("m5HintText");
+ if(el)el.innerHTML=`<div class="m5-feedback"><strong>💡 PETUNJUK</strong>${missionEscape(item.hint)}<br><small>Jika berhasil, XP dasar berkurang ${mission.hintPenalty} XP.</small></div>`;
+ const b=document.getElementById("m5HintBtn");if(b)b.disabled=true;
+ LKI_AUDIO.effect("clue");
+}
+function m5Finish(correct,explanation,bonus=0){
+ if(mission.locked)return;
+ clearMissionTimer();mission.locked=true;
+ const item=mission.rounds[mission.index];
+ let earned=0;
+ if(correct){
+   mission.correct++;mission.combo++;mission.bestCombo=Math.max(mission.bestCombo,mission.combo);
+   earned=Math.max(0,missionBaseXP()+bonus-(mission.hintUsed?(mission.hintPenalty||0):0));
+   if(mission.combo%3===0)earned+=50;
+   mission.xp+=earned;LKI_AUDIO.effect("correct");
+ }else{mission.combo=0;LKI_AUDIO.effect("wrong");}
+ mission.history.push({title:item.title,type:item.type,correct,explanation,earned});
+ const fb=document.getElementById("m5HintText");
+ if(fb)fb.innerHTML=`<div class="m5-feedback ${correct?"":"bad"}"><strong>${correct?"✓ Tantangan berhasil · +"+earned+" XP":"✕ Tantangan belum berhasil"}</strong>${missionEscape(explanation)}${!correct?" Kamu tetap dapat mempelajari penjelasannya sebelum melanjutkan.":""}</div>`;
+ const next=document.getElementById("m5Continue");if(next){next.hidden=false;next.textContent=mission.index===mission.rounds.length-1?"LIHAT LAPORAN MISI →":"LANJUTKAN MISI →";}
+ document.querySelectorAll("#quizShell button").forEach(b=>{if(!b.id.includes("m5Continue"))b.disabled=true;});
+}
+function m5Choice(index){
+ const item=mission.rounds[mission.index];if(mission.locked)return;
+ const ok=index===item.answer;
+ document.querySelectorAll("[data-m5-choice]").forEach((b,i)=>{b.classList.toggle(i===index?"good":"bad",i===index);});
+ if(!ok&&mission.retries>0&&["quick","rescue","detective"].includes(item.type)){
+   mission.retries--;LKI_AUDIO.effect("wrong");
+   const f=document.getElementById("m5Attempt");if(f)f.textContent="Belum tepat. Kamu masih memiliki satu kesempatan untuk meninjau kembali.";
+   return;
+ }
+ m5Finish(ok,item.explain,item.timer&&ok?Math.round((mission.timeLeft/item.timer)*50):0);
+}
+function m5RenderRound(){
+ clearMissionTimer();mission.locked=false;mission.hintUsed=false;mission.hintPenalty=0;mission.retries=1;
+ const item=mission.rounds[mission.index],shell=document.getElementById("quizShell");
+ const level=currentDifficulty();item.difficulty=difficultyLevels.find(d=>d.id===level)||difficultyLevels[0];
+ let body="";
+ const choices=(arr)=>`<div class="m5-actions" style="display:grid;grid-template-columns:1fr;gap:8px">${arr.map((x,i)=>`<button class="m5-choice" data-m5-choice="${i}">${missionEscape(x)}</button>`).join("")}</div>`;
+ if(item.type==="quick"||item.type==="rescue"){
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${missionEscape(item.topic)}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${missionEscape(item.title)}</div>${item.scenario?`<p>${missionEscape(item.scenario)}</p>`:""}<h2>${missionEscape(item.prompt)}</h2>${choices(item.options)}${item.timer?`<div class="mission-timer"><span>⏱</span><div class="mission-timer-track"><span id="missionTimerBar" style="width:100%"></span></div><b id="missionTimerText">${item.timer}s</b></div>`:""}<p class="m5-muted" id="m5Attempt"></p></div>`;
+ } else if(item.type==="fact"){
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>${missionEscape(item.statement)}</h2><p>Tentukan apakah pernyataan ini fakta atau mitos.</p><div class="m5-grid2"><button class="m5-choice" data-m5-fact="true">✓ FAKTA</button><button class="m5-choice" data-m5-fact="false">✕ MITOS</button></div><div class="mission-timer"><span>⏱</span><div class="mission-timer-track"><span id="missionTimerBar" style="width:100%"></span></div><b id="missionTimerText">${item.timer}s</b></div></div>`;
+ } else if(item.type==="match"){
+   const left=item.pairs.map((p,i)=>({label:p[0],i})),right=missionShuffle(item.pairs.map((p,i)=>({label:p[1],i})));
+   mission.m5Match={left,right,selected:null,done:[]};
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>${item.instruction}</h2><p>Pilih istilah di kiri, lalu definisi yang cocok di kanan.</p><div class="match-board"><div class="match-column">${left.map(x=>`<button class="match-card" data-m5-match="L" data-i="${x.i}">${missionEscape(x.label)}</button>`).join("")}</div><div class="match-column">${right.map(x=>`<button class="match-card" data-m5-match="R" data-i="${x.i}">${missionEscape(x.label)}</button>`).join("")}</div></div><p class="m5-muted" id="m5MatchStatus">Belum ada pasangan yang dipilih.</p></div>`;
+ } else if(item.type==="mystery"){
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>Buka petunjuk satu per satu untuk mengungkap misteri.</h2><div id="m5Clues">${item.clues.map((c,i)=>`<div class="mystery-clue" style="opacity:.55">🔒 Petunjuk ${i+1} terkunci</div>`).join("")}</div><div class="m5-actions"><button class="m5-action primary" id="m5Reveal">BUKA PETUNJUK</button><span class="m5-muted" id="m5ClueCount">0/${item.clues.length} terbuka</span></div><div id="m5MysteryAnswers" hidden>${choices(item.options)}</div></div>`;
+ } else if(item.type==="spot"){
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>${item.prompt}</h2><div class="m5-scenes"><div class="m5-scene"><b>AREA A · SEBELUM</b>${m5SvgScene("normal")}</div><div class="m5-scene"><b>AREA B · SETELAH</b>${m5SvgScene("dry",true)}</div></div><p class="m5-muted">Ketuk dua area yang berubah. Area yang sudah ditemukan akan ditandai.</p><p id="m5SpotStatus" class="m5-muted">Perbedaan ditemukan: 0/${item.targetCount}</p></div>`;
+ } else if(item.type==="puzzle"){
+   mission.m5Puzzle={picked:[],pool:missionShuffle(item.sequence.map((label,i)=>({label,i})))};
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>${item.prompt}</h2><p>Ketuk kartu sesuai urutan. Ketuk slot yang sudah terisi untuk menghapusnya.</p><div class="m5-slots" id="m5Slots">${item.sequence.map((_,i)=>`<button class="m5-slot" data-m5-slot="${i}">Urutan ${i+1}<br><span class="m5-muted">Kosong</span></button>`).join("")}</div><div class="m5-actions" id="m5PuzzlePool">${mission.m5Puzzle.pool.map(x=>`<button class="m5-choice" data-m5-puzzle="${x.i}">${missionEscape(x.label)}</button>`).join("")}</div><button class="m5-action primary" id="m5CheckPuzzle">PERIKSA SUSUNAN</button></div>`;
+ } else if(item.type==="ecosystem"){
+   mission.m5Eco={biodiversity:58,native:55,spread:65,chosen:null};
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>${item.prompt}</h2><div class="m5-meter"><span>Keanekaragaman</span><div class="m5-track"><span id="m5Bio" style="width:58%"></span></div><b id="m5BioN">58</b></div><div class="m5-meter"><span>Spesies lokal</span><div class="m5-track"><span id="m5Native" style="width:55%"></span></div><b id="m5NativeN">55</b></div><div class="m5-meter"><span>Tekanan invasif</span><div class="m5-track"><span id="m5Spread" style="width:65%;background:linear-gradient(90deg,#e9a34d,#e65c5c)"></span></div><b id="m5SpreadN">65</b></div><p class="m5-muted">Kondisi awal simulasi. Pilih satu tindakan untuk melihat dampaknya.</p><div class="m5-actions" style="display:grid">${item.actions.map((a,i)=>`<button class="m5-choice" data-m5-eco="${i}">${missionEscape(a.label)}</button>`).join("")}</div><div id="m5EcoResult"></div></div>`;
+ } else if(item.type==="hidden"){
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>${item.prompt}</h2><p>Objek yang dicari: <span class="m5-target">🛶 PERAHU</span></p><div class="m5-scene">${m5HiddenScene()}</div><p id="m5HiddenStatus" class="m5-muted">Ketuk objek pada ilustrasi untuk memeriksa.</p></div>`;
+ } else if(item.type==="detective"){
+   mission.m5Evidence=[];
+   body=`<div class="m5-card"><div class="m5-meta"><span class="m5-pill">${item.topic}</span><span class="m5-pill">${item.difficulty.name}</span></div><div class="m5-kicker">${item.title}</div><h2>${item.prompt}</h2><div id="m5Evidence">${item.evidence.map((e,i)=>`<button class="m5-action" data-m5-evidence="${i}" style="width:100%;text-align:left;margin:5px 0">🔒 BUKTI ${String.fromCharCode(65+i)} · Ketuk untuk memeriksa</button>`).join("")}</div><p id="m5EvidenceStatus" class="m5-muted">Bukti terkumpul: 0/${item.evidence.length}</p><div id="m5DetectiveConclusion" hidden><h3>Tarik kesimpulan</h3>${choices(item.options)}</div></div>`;
+ }
+ const hint=`<div class="m5-actions"><button class="m5-action" id="m5HintBtn">💡 GUNAKAN PETUNJUK (−25% XP)</button></div><div id="m5HintText"></div>`;
+ shell.innerHTML=`${m5Hud(item)}${body}${hint}<div class="mission-footer-controls"><span class="mission-muted">Amati, selidiki, dan pahami konsep sains.</span><button class="mission-btn mission-btn-primary" id="m5Continue" hidden>LANJUTKAN MISI →</button></div>`;
+ shell.querySelector("#m5HintBtn").addEventListener("click",()=>m5Hint(item));
+ shell.querySelector("#m5Continue").addEventListener("click",()=>{if(!mission.locked)return;if(mission.index<mission.rounds.length-1){mission.index++;m5RenderRound();}else m5RenderResult();});
+ shell.querySelectorAll("[data-m5-choice]").forEach(b=>b.addEventListener("click",()=>m5Choice(Number(b.dataset.m5Choice))));
+ shell.querySelectorAll("[data-m5-fact]").forEach(b=>b.addEventListener("click",()=>{const ok=(b.dataset.m5Fact==="true")===item.answer; if(!ok&&mission.retries>0){mission.retries--;document.getElementById("m5Attempt")?.textContent; b.classList.add("bad");const f=document.getElementById("m5HintText");f.innerHTML='<div class="m5-feedback bad"><strong>Kesempatan kedua!</strong>Tinjau kembali pernyataannya sebelum memilih lagi.</div>';return;}m5Finish(ok,item.explain,ok?Math.round(mission.timeLeft/item.timer*30):0);}));
+ shell.querySelectorAll("[data-m5-match]").forEach(b=>b.addEventListener("click",()=>{
+   if(mission.locked)return;const side=b.dataset.m5Match,i=Number(b.dataset.i),m=mission.m5Match;
+   if(m.done.includes(i))return;
+   if(side==="L"){m.selected=i;document.querySelectorAll('[data-m5-match="L"]').forEach(x=>x.classList.toggle("selected",Number(x.dataset.i)===i));}
+   else if(m.selected!==null){if(m.selected===i){m.done.push(i);document.querySelectorAll(`[data-m5-match][data-i="${i}"]`).forEach(x=>{x.disabled=true;x.classList.add("good");});m.selected=null;document.getElementById("m5MatchStatus").textContent=`Pasangan benar: ${m.done.length}/${item.pairs.length}`;LKI_AUDIO.effect("match");if(m.done.length===item.pairs.length)m5Finish(true,item.explain);}
+   else{mission.mistakes++;b.classList.add("bad");document.getElementById("m5MatchStatus").textContent="Belum cocok. Coba pasangan lain.";setTimeout(()=>b.classList.remove("bad"),450);}}
+ }));
+ shell.querySelector("#m5Reveal")?.addEventListener("click",()=>{
+   if(mission.locked)return;const n=mission.cluesOpened||0;if(n>=item.clues.length)return;
+   const clueEls=document.querySelectorAll("#m5Clues .mystery-clue");clueEls[n].textContent="🔎 "+item.clues[n];clueEls[n].style.opacity="1";mission.cluesOpened=n+1;
+   document.getElementById("m5ClueCount").textContent=mission.cluesOpened+"/"+item.clues.length+" terbuka";
+   if(mission.cluesOpened===item.clues.length)document.getElementById("m5Reveal").disabled=true;
+   document.getElementById("m5MysteryAnswers").hidden=false;LKI_AUDIO.effect("clue");
+ });
+ shell.querySelectorAll("[data-m5-puzzle]").forEach(b=>b.addEventListener("click",()=>{
+   if(mission.locked)return;const idx=Number(b.dataset.m5Puzzle),p=mission.m5Puzzle;if(p.picked.some(x=>x.i===idx))return;
+   p.picked.push(p.pool.find(x=>x.i===idx));m5UpdatePuzzle(item);
+ }));
+ shell.querySelectorAll("[data-m5-slot]").forEach(b=>b.addEventListener("click",()=>{
+   if(mission.locked)return;const i=Number(b.dataset.m5Slot);if(mission.m5Puzzle.picked[i]){mission.m5Puzzle.picked.splice(i,1);m5UpdatePuzzle(item);}
+ }));
+ shell.querySelector("#m5CheckPuzzle")?.addEventListener("click",()=>{
+   const p=mission.m5Puzzle;if(p.picked.length!==item.sequence.length){document.getElementById("m5HintText").innerHTML='<div class="m5-feedback bad">Isi seluruh slot terlebih dahulu.</div>';return;}
+   const ok=p.picked.every((x,i)=>x.i===i);if(!ok&&mission.retries>0){mission.retries--;document.getElementById("m5HintText").innerHTML='<div class="m5-feedback bad"><strong>Kesempatan kedua!</strong>Susunan belum tepat. Ketuk slot untuk memperbaikinya.</div>';return;}m5Finish(ok,item.explain);
+ });
+ shell.querySelectorAll("[data-m5-eco]").forEach(b=>b.addEventListener("click",()=>{
+   if(mission.locked||mission.m5Eco.chosen!==null)return;const idx=Number(b.dataset.m5Eco),a=item.actions[idx],e=mission.m5Eco;e.chosen=idx;
+   e.biodiversity=Math.max(0,Math.min(100,e.biodiversity+a.biodiversity));e.native=Math.max(0,Math.min(100,e.native+a.native));e.spread=Math.max(0,Math.min(100,e.spread+a.spread));
+   [["m5Bio",e.biodiversity],["m5Native",e.native],["m5Spread",e.spread]].forEach(([id,v])=>{document.getElementById(id).style.width=v+"%";});
+   document.getElementById("m5BioN").textContent=e.biodiversity;document.getElementById("m5NativeN").textContent=e.native;document.getElementById("m5SpreadN").textContent=e.spread;
+   document.getElementById("m5EcoResult").innerHTML=`<div class="m5-feedback ${a.good?"":"bad"}"><strong>${a.good?"Ekosistem mulai pulih":"Tekanan ekosistem meningkat"}</strong>${missionEscape(a.detail)}</div>`;
+   m5Finish(a.good,item.explain);
+ }));
+ shell.querySelectorAll(".m5-spothot").forEach(g=>g.addEventListener("click",()=>{
+   if(mission.locked)return;
+   const key=g.dataset.spot;
+   if(!mission.m5Spot)mission.m5Spot=[];
+   if(mission.m5Spot.includes(key))return;
+   if(key==="soil"||key==="leaves"){
+     mission.m5Spot.push(key);g.querySelector("circle").classList.add("found");
+     document.getElementById("m5SpotStatus").textContent=`Perbedaan ditemukan: ${mission.m5Spot.length}/${item.targetCount}`;
+     if(mission.m5Spot.length===item.targetCount)m5Finish(true,item.explain);
+   }else{
+     if(mission.retries>0){
+       mission.retries--;LKI_AUDIO.effect("wrong");
+       document.getElementById("m5SpotStatus").textContent="Itu bukan perbedaan yang diminta. Satu kesempatan tambahan tersisa.";
+     }else m5Finish(false,item.explain);
+   }
+ }));
+ shell.querySelectorAll(".m5-hidden-hot").forEach(g=>g.addEventListener("click",()=>{
+   if(mission.locked)return;const key=g.dataset.hidden;
+   if(key===item.target){g.querySelector("circle").classList.add("found");document.getElementById("m5HiddenStatus").textContent="Objek ditemukan!";m5Finish(true,item.explain);}
+   else{document.getElementById("m5HiddenStatus").textContent="Bukan objek yang dicari. Amati bagian ilustrasi lainnya.";if(mission.retries>0){mission.retries--;LKI_AUDIO.effect("wrong");}else m5Finish(false,item.explain);}
+ }));
+ shell.querySelectorAll("[data-m5-evidence]").forEach(b=>b.addEventListener("click",()=>{
+   if(mission.locked)return;const i=Number(b.dataset.m5Evidence);if(mission.m5Evidence.includes(i))return;
+   mission.m5Evidence.push(i);b.outerHTML=`<div class="m5-evidence">🔎 ${missionEscape(item.evidence[i])}</div>`;
+   document.getElementById("m5EvidenceStatus").textContent=`Bukti terkumpul: ${mission.m5Evidence.length}/${item.evidence.length}`;
+   if(mission.m5Evidence.length===item.evidence.length)document.getElementById("m5DetectiveConclusion").hidden=false;
+ }));
+ if(item.type==="quick"||item.type==="fact")startMissionTimer(item.timer);
+}
+function m5UpdatePuzzle(item){
+ const p=mission.m5Puzzle;document.querySelectorAll("[data-m5-slot]").forEach((b,i)=>{const x=p.picked[i];b.classList.toggle("filled",!!x);b.innerHTML=x?`${i+1}.<br>${missionEscape(x.label)}`:`Urutan ${i+1}<br><span class="m5-muted">Kosong</span>`;});
+ document.querySelectorAll("[data-m5-puzzle]").forEach(b=>{b.disabled=p.picked.some(x=>x.i===Number(b.dataset.m5Puzzle));});
+}
+function m5RenderResult(){
+ LKI_AUDIO.effect("finish");clearMissionTimer();
+ const accuracy=Math.round(mission.correct/mission.rounds.length*100),prev=Number(localStorage.getItem("lkiMissionBest")||0);
+ const total=Number(localStorage.getItem("lkiMissionTotalXP")||0)+mission.xp;
+ localStorage.setItem("lkiMissionTotalXP",String(total));if(mission.xp>prev)localStorage.setItem("lkiMissionBest",String(mission.xp));
+ const all=JSON.parse(localStorage.getItem("lkiMissionAchievements")||"[]"),earned=[];
+ const checks=[["Combo Starter",mission.bestCombo>=3],["Perfect Investigator",accuracy===100],["XP Hunter",mission.xp>=1000],["Forest Guardian",mission.history.some(x=>x.type==="spot"||x.type==="ecosystem")&&mission.correct>0],["Evidence Expert",mission.history.some(x=>x.type==="detective"&&x.correct)]];
+ checks.forEach(([name,ok])=>{if(ok&&!all.includes(name)){all.push(name);earned.push(name);}});
+ localStorage.setItem("lkiMissionAchievements",JSON.stringify(all));
+ const badge=accuracy>=90?"🏆 SCIENCE MASTER":accuracy>=75?"🧠 CRITICAL THINKER":accuracy>=50?"🔍 SCIENCE EXPLORER":"🌱 SCIENCE ROOKIE";
+ const shell=document.getElementById("quizShell");
+ shell.innerHTML=`<div class="mission-result"><div class="mission-kicker">SCIENCE RESPONSE TEAM • LAPORAN MISI</div><div class="mission-emblem">🏁</div><h2 class="mission-title">MISI SELESAI!</h2><p class="mission-subtitle">Investigasi selesai. Setiap tantangan membantumu memahami fenomena sains dan lingkungan.</p><div class="mission-result-score">${mission.xp.toLocaleString("id-ID")} XP</div><div class="mission-muted">XP SESI INI</div><div class="mission-result-grid"><div class="mission-result-stat"><b>${mission.correct}/${mission.rounds.length}</b><span>Tantangan berhasil</span></div><div class="mission-result-stat"><b>${accuracy}%</b><span>Akurasi</span></div><div class="mission-result-stat"><b>×${mission.bestCombo}</b><span>Combo terbaik</span></div></div><div class="mission-badge">${badge}</div><p class="mission-muted">Total XP tersimpan: ${total.toLocaleString("id-ID")} • Rekor sesi: ${Math.max(prev,mission.xp).toLocaleString("id-ID")} XP</p><div class="m5-feedback"><strong>🏅 Achievement</strong>${earned.length?earned.map(missionEscape).join(" · "):"Terus bermain untuk membuka pencapaian baru."}<br>Total achievement terbuka: ${all.length}</div><div class="mission-start-actions"><button class="mission-btn mission-btn-primary" id="playMissionAgain">↻ JELAJAHI LAGI</button><button class="mission-btn mission-btn-secondary" id="missionToMaterials">PELAJARI MATERI</button></div><div class="mission-review"><h3>RINGKASAN PEMBELAJARAN</h3>${mission.history.map((h,i)=>`<div class="mission-review-item"><b>${i+1}. ${h.correct?"✓":"✕"} ${missionEscape(h.title)} · ${h.earned} XP</b><span class="m5-muted">Jenis tantangan: ${missionEscape(h.type)}</span><br>${missionEscape(h.explanation)}</div>`).join("")}</div></div>`;
+ shell.querySelector("#playMissionAgain").addEventListener("click",startQuiz);
+ shell.querySelector("#missionToMaterials").addEventListener("click",()=>{history.pushState({page:"materi"},"","#materi");showPage("materi");});
+}
+startMissionTimer=function(seconds){
+ mission.timeLeft=seconds;
+ mission.timer=setInterval(()=>{
+   if(mission.locked){clearMissionTimer();return;}
+   mission.timeLeft--;
+   const bar=document.getElementById("missionTimerBar"),label=document.getElementById("missionTimerText");
+   if(bar)bar.style.width=Math.max(0,mission.timeLeft/seconds*100)+"%";
+   if(label)label.textContent=Math.max(0,mission.timeLeft)+"s";
+   if(mission.timeLeft<=0){
+     clearMissionTimer();
+     const item=mission.rounds[mission.index];
+     m5Finish(false,item.explain+" Waktu habis sebelum jawaban dipilih.");
+   }
+ },1000);
+};
+startQuiz=function(){
+ LKI_AUDIO.setTrack("game");LKI_AUDIO.effect("start");clearMissionTimer();quizStarted=true;
+ const types=missionShuffle(M5_BANK.map(x=>x.type)).slice(0,8);
+ const selected=types.map(type=>({...M5_BANK.find(x=>x.type===type)}));
+ mission={rounds:selected,index:0,xp:0,correct:0,combo:0,bestCombo:0,locked:false,timer:null,timeLeft:0,firstPick:null,matched:[],mistakes:0,cluesOpened:0,history:[],hintUsed:false,hintPenalty:0,retries:1,wrongAttempts:0,sequencePick:[],achievement:[]};
+ m5RenderRound();
+};
+renderMissionRound=m5RenderRound;
+renderMissionResult=m5RenderResult;
+renderQuizIntro();
+
+</script>
+</body>
+</html>
